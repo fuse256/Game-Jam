@@ -10,10 +10,12 @@ public class PlayerScript : MonoBehaviour
     private bool isSliding = false;
     private float slideCooldown = 5f;
     private float slideDuration = 1f;
+    private float regenTimer = 0f;
+    private float regenCooldown = 10f;
     private AudioSource source;
 
 
-    [SerializeField] private float playerHealth = 100f;
+    [SerializeField] public float playerHealth = 100f;
     [SerializeField] public float playerMaxHealth = 100f;
     [SerializeField] private bool isDead = false;
     [SerializeField] private float slideDurationTimer = 0f;
@@ -63,6 +65,16 @@ public class PlayerScript : MonoBehaviour
             slideCooldownTimer += Time.deltaTime;
         }
 
+        regenTimer += Time.deltaTime;
+        if (regenTimer >= regenCooldown)
+        {
+            playerHealth += 5;
+            regenTimer = 0f;
+            if (playerHealth > playerMaxHealth)
+            {
+                playerHealth = playerMaxHealth;
+            }
+        }
     }
 
     void Slide()
