@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: LegendaryHealthBoost
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
   displayName: Legendary Health Boost
-  description: Max health increases to 200.
+  description: Max health increases by 100.
   rarity: 3
   icon: {fileID: -1130091594099060528, guid: 51abb513ea08e1341b87cea605b3c58e, type: 3}
+  effect: 1
+  amount: 100
