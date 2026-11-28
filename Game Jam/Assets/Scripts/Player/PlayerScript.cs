@@ -4,7 +4,7 @@ public class PlayerScript : MonoBehaviour
 {
     private Rigidbody2D myRb;
     private Animator myAn;
-    private float moveSpeed = 10f;
+    public float moveSpeed = 10f;
     private float takeDamageRate = 0.2f;
     private float enemyCollisionTimer = 0f;
     private bool isSliding = false;
@@ -14,6 +14,7 @@ public class PlayerScript : MonoBehaviour
 
 
     [SerializeField] private float playerHealth = 100f;
+    [SerializeField] public float playerMaxHealth = 100f;
     [SerializeField] private bool isDead = false;
     [SerializeField] private float slideDurationTimer = 0f;
     [SerializeField] private float slideCooldownTimer = 5f;
@@ -136,5 +137,10 @@ public class PlayerScript : MonoBehaviour
     public float GetPlayerHealth()
     {
         return playerHealth;
+    }
+
+        public float GetPlayerMaxHealth()
+    {
+        return playerMaxHealth;
     }
 }

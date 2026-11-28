@@ -47,7 +47,8 @@ public class LogicScript : MonoBehaviour
             slideUI.SetActive(false);
         }
         float currentPlayerHealth = playerScript.GetPlayerHealth();
-        playerHealthText.text = "Health: " + currentPlayerHealth.ToString();
+        float currentPlayerMaxHealth = playerScript.GetPlayerMaxHealth();
+        playerHealthText.text = "Health: " + currentPlayerHealth.ToString() + "/" + currentPlayerMaxHealth.ToString();
         if (enemies.transform.childCount == 0 && playerScript.GetDead() == false)
         {
             waveCount += 1;
@@ -131,7 +132,20 @@ public void ShowSelection(Action completed = null)
 
     private void ApplyPowerUp(PowerUp selected)
     {
-        //Change player stats
+        switch (selected.effect)
+        {
+            case PowerUpEffect.IncreaseDamage:
+                //add damage once coded
+                break;
+
+            case PowerUpEffect.IncreaseHealth:
+                playerScript.playerMaxHealth += selected.amount;
+                break;
+
+            case PowerUpEffect.IncreaseMoveSpeed:
+                playerScript.moveSpeed *= selected.amount;
+                break;
+        }
     }
     private PowerUp GetRandomPowerUp(List<PowerUp> remaining)
 {

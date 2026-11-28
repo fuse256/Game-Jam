@@ -15,4 +15,6 @@ MonoBehaviour:
   displayName: Rare Damage Boost
   description: Increases player damage by 10%
   rarity: 1
-  icon: {fileID: -3753825769889500098, guid: 210d1ac3ce452bb4cac64865d2e33692, type: 3}
+  icon: {fileID: -6120161320376352269, guid: 10f0b1bec8b51954daec2989c3c602b6, type: 3}
+  effect: 0
+  amount: 1.1

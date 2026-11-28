@@ -8,6 +8,13 @@ public enum Rarity
     Epic, 
     Legendary
 }
+public enum PowerUpEffect
+{
+    IncreaseDamage,
+    IncreaseHealth,
+    IncreaseMoveSpeed
+}
+
 
 
 
@@ -24,4 +31,6 @@ public class PowerUp : ScriptableObject
     [TextArea] public string description;
     public Rarity rarity;
     public Sprite icon;
+    public PowerUpEffect effect;
+    public float amount;
 }

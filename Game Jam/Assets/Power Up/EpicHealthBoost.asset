@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: EpicHealthBoost
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
   displayName: 'Epic Health Boost '
-  description: Max health increases to 150.
+  description: Max health increases by 50.
   rarity: 2
   icon: {fileID: -1130091594099060528, guid: 51abb513ea08e1341b87cea605b3c58e, type: 3}
+  effect: 1
+  amount: 50
