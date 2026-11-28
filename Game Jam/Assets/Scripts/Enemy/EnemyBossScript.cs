@@ -1,25 +1,56 @@
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem.XR.Haptics;
+using System.Collections;
 
 public class EnemyBossScript : MonoBehaviour
 {
     [SerializeField] private GameObject player;
+    [SerializeField] private LayerMask playerLayer;
     private Vector3 playerPos;
     private Rigidbody2D myRb;
     private Animator myAn;
 
-    [SerializeField] private float moveSpeed = 4f;
-    [SerializeField] private float health = 100;
-    [SerializeField] private float attackCooldown = 1.5f;
-    [SerializeField] private float damage = 10;
-    [SerializeField] private float attackRange = 3f;
-    [SerializeField] private bool canFireProjectiles = false;
-    [SerializeField] private float firePositionXOffset = 0.5f;
+    // Stats
+    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float maxHealth = 500f;
+    [SerializeField] private float currentHealth = 500f;
+    [SerializeField] private int livesLeft = 3;
+
+    // Attack Cooldowns
+    [SerializeField] private float meleeCooldown = 2.5f;
+    [SerializeField] private float projectileCooldown = 7.5f;
+
+    // Attack Damages
+    [SerializeField] private float cleaveDamage = 20f;
+    [SerializeField] private float smashDamage = 15f;
+    [SerializeField] private float fireBreathDamage = 35f;
+    [SerializeField] private float spellDamage = 10f;
+
+    // Attack Ranges
+    [SerializeField] private float cleaveRange = 6f;
+    [SerializeField] private float projectileRange = 9f;
+    [SerializeField] private float smashRange = 7f;
+    [SerializeField] private float fireBreathRange = 9f;
+
+    // Where the attack hitboxes should spawn from (X direction)
+    [SerializeField] private float cleaveOffset = 3f;
+    [SerializeField] private float smashOffset = 0f;
+    [SerializeField] private float fireBreathOffset = 4.5f;
+    [SerializeField] private float spellOffset = 2f;
+
+
+    // Extra
     [SerializeField] private GameObject projectile;
+    [SerializeField] private bool transformedYet = true;
     private float timeSinceAttack = 0f;
-    public enum BossState { Chasing, ChargingAttack, Attacking, Recovering, Dead};
+
+    // Using a state machine for boss (or at least im trying to)
+    public enum BossState {Chasing, Attacking, Recovering, Dead};
     private BossState currentState = BossState.Chasing;
+    private bool isBusy = false;
+    private float facingDirection = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,8 +63,6 @@ public class EnemyBossScript : MonoBehaviour
     void Update()
     {
         playerPos = player.transform.position;
-        Vector3 currentPos = gameObject.transform.position;
-        Vector2 direction = (playerPos - transform.position).normalized;
         float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
 
         // 0.1 is a buffer value, sometimes the enemy flipped direction for no reason (likely went beyond the player's x)
@@ -46,39 +75,73 @@ public class EnemyBossScript : MonoBehaviour
             Flip();
         }
 
-        if (myRb.linearVelocity == Vector2.zero)
+        // Don't start doing another action, until the current one is completed.
+        if (isBusy)
         {
-            myAn.SetBool("isWalking", false);
+            return;
         }
-        else
+
+        // Choose next action
+
+        ChooseState(distanceToPlayer);
+        if (currentState == BossState.Chasing)
         {
+            ChasePlayer();
             myAn.SetBool("isWalking", true);
         }
-
-        if (distanceToPlayer <= attackRange)
+        else if(currentState == BossState.Attacking)
         {
-            myRb.linearVelocity = Vector2.zero;
-
-            if (canFireProjectiles)
-            {
-                RangedAttack(direction);
-
-            }
-            else
-            {
-                MeleeAttack();
-
-            }
+            ChooseAttack(distanceToPlayer, playerIsToRight);
+            myAn.SetBool("isWalking", false);
         }
-        else
+        else if(currentState == BossState.Recovering)
         {
-            ChasePlayer(direction);
+            // Heal boss to full and remove a life
+            myAn.SetBool("isWalking", false);
+        }
+        else if(currentState == BossState.Dead)
+        {
+            DeathSequence();
         }
     }
 
-    private void ChasePlayer(Vector2 direction)
+    private void ChooseState(float distanceToPlayer)
     {
-        myRb.linearVelocity = direction * moveSpeed;
+        if (currentHealth <= 0)
+        {
+            currentState = BossState.Dead;
+        }
+        else if (currentHealth/maxHealth < 0.25 && livesLeft > 0)
+        {
+            currentState = BossState.Recovering;
+        }
+        else if (distanceToPlayer <= cleaveRange || (distanceToPlayer < projectileRange && projectileCooldown <= timeSinceAttack))
+        {
+            currentState = BossState.Attacking;
+        }
+        else
+        {
+            currentState = BossState.Chasing;
+        }
+
+    }
+    private void DeathSequence()
+    {
+        myAn.SetTrigger("isDead");
+        Destroy(gameObject, 5f);
+    }
+    private void ChasePlayer()
+    {
+        Vector2 direction = (player.transform.position - transform.position).normalized;
+        if (transformedYet)
+        {
+            myRb.linearVelocity = direction * moveSpeed;
+        }
+        else
+        {
+            // Run away
+            myRb.linearVelocity = -direction * moveSpeed;
+        }
     }
 
     private void Flip()
@@ -86,50 +149,130 @@ public class EnemyBossScript : MonoBehaviour
         transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
     }
 
-    private void MeleeAttack()
+    private void ChooseAttack(float distanceToPlayer, bool playerIsToRight)
     {
-        if (timeSinceAttack >= attackCooldown)
-        {
-            timeSinceAttack = 0f;
+        float chosenAttack = Random.Range(1, 5);  // Chooses from 4 attacks, 1-4
 
-            if (player.TryGetComponent(out PlayerScript playerScript))
-            {
-                myAn.SetTrigger("isAttack");
-                playerScript.ChangeHealth(-damage);
-                Debug.Log("Enemy hit player");
-            }
+        bool canMelee = (distanceToPlayer <= cleaveRange && timeSinceAttack >= meleeCooldown);
+        bool canProjectile = (distanceToPlayer <= projectileRange && timeSinceAttack >= projectileCooldown);
+
+        if (playerIsToRight)
+        {
+            facingDirection = -1;
         }
+        else
+        {
+            facingDirection = 1;
+        }
+
+        if (chosenAttack == 1 && canMelee)
+        {
+            myAn.SetTrigger("isAttack");
+        }
+        else if (chosenAttack == 2 && canMelee || canProjectile)
+        {
+            myAn.SetTrigger("isAttack");
+            StartCoroutine(DashAndSmash());
+        }
+        else if (chosenAttack == 3 && canProjectile)
+        {
+            myAn.SetTrigger("isAttack");
+        }
+        else if (chosenAttack == 4 && canProjectile)
+        {
+            myAn.SetTrigger("isAttack");
+        }
+        else
+        {
+            // No available attacks
+            return;
+        }
+
+        // If there was an attack, toggle isBusy
+        isBusy = true;
     }
 
-    private void RangedAttack(Vector2 direction)
+    
+    public void CleaveAttack()
     {
-        if (!canFireProjectiles || projectile == null)
+        AttackWithHitbox(cleaveRange, cleaveDamage, cleaveOffset);
+    }
+
+    private IEnumerator DashAndSmash()
+    {
+        myAn.SetBool("isWalking", true);
+        moveSpeed *= 3;
+        while (Vector3.Distance(player.transform.position, transform.position) > (smashRange * 0.25f))
+        {
+            ChasePlayer();
+            yield return null;
+        }
+        moveSpeed /= 3;
+        myRb.linearVelocity = Vector2.zero;
+        myAn.SetBool("isWalking", false);
+
+        timeSinceAttack = 0f;
+        myAn.SetTrigger("isAttack");
+    }
+
+    public void SmashAttack()
+    {
+        AttackWithHitbox(smashRange, smashDamage, smashOffset);
+    }
+
+    public void FireBreathAttack()
+    {
+        AttackWithHitbox(fireBreathRange, fireBreathDamage, fireBreathOffset);
+    }
+
+    public void SpellAttack()
+    {
+        if (projectile == null)
         {
             return;
         }
 
-        if (timeSinceAttack >= attackCooldown)
+        if (timeSinceAttack >= projectileCooldown)
         {
+            Vector3 projectileSpawn = new Vector3(transform.position.x + spellOffset * facingDirection, transform.position.y, transform.position.z);
+            Vector2 direction = new Vector2(player.transform.position.x - projectileSpawn.x, player.transform.position.y - projectileSpawn.y);
+
+            isBusy = true;
+            timeSinceAttack = 0f;
             myAn.SetTrigger("isAttack");
-            // Vector3 projectileSpawn = transform.position + new Vector3(facingDirection * firePositionXOffset, transform.position.y);
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
-            Instantiate(projectile, transform.position, rotation);
 
-            timeSinceAttack = 0f;
+            Instantiate(projectile, projectileSpawn, rotation);
         }
     }
 
+    private void AttackWithHitbox(float hitboxRadius, float damage, float offset)
+    {
+        Vector2 hitboxCenter = new Vector2(transform.position.x + offset * facingDirection, transform.position.y);
+        Collider2D hitPlayer = Physics2D.OverlapCircle(hitboxCenter, hitboxRadius, playerLayer);
+
+        if (hitPlayer.TryGetComponent(out PlayerScript playerScript))
+        {
+            playerScript.ChangeHealth(-damage);
+        }
+    }
+
+    public void OnAttackAnimFinished()
+    {
+        isBusy = false;
+        timeSinceAttack = 0f;
+    }
     public void ChangeHealth(float amount)
     {
         if (amount < 0)
         {
             myAn.SetTrigger("Hurt");
         }
-        health += amount;
-        if (health <= 0)
+        currentHealth += amount;
+        if (currentHealth <= 0)
         {
-            myAn.SetTrigger("isDead");
+            currentState = BossState.Dead;
         }
     }
 }
