@@ -8,6 +8,10 @@ public class EnemyBossScript : MonoBehaviour
 {
     [SerializeField] private GameObject player;
     [SerializeField] private LayerMask playerLayer;
+    [SerializeField] private GameObject minion1;
+    [SerializeField] private GameObject minion2;
+    [SerializeField] private GameObject minion3;
+
     private Vector3 playerPos;
     private Rigidbody2D myRb;
     private Animator myAn;
@@ -43,7 +47,7 @@ public class EnemyBossScript : MonoBehaviour
 
     // Extra
     [SerializeField] private GameObject projectile;
-    [SerializeField] private bool transformedYet = true;
+    [SerializeField] private bool transformedYet = false;
     private float timeSinceAttack = 0f;
 
     // Using a state machine for boss (or at least im trying to)
@@ -81,39 +85,72 @@ public class EnemyBossScript : MonoBehaviour
             return;
         }
 
-        // Choose next action
+        // If its still a baby slime, do these limited actions
+        if (!transformedYet)
+        {
+            ChasePlayer();
+            myAn.SetBool("isWalking", true);
 
+            if (currentHealth <= 0)
+            {
+                isBusy = true;
+                myAn.SetTrigger("isTransforming");
+                transformedYet = true;
+            }
+            else if (timeSinceAttack >= 7f)
+            {
+                // Its "attack" will be to spawn 3 random enemies
+                SpawnMinion();
+                SpawnMinion();
+                SpawnMinion();
+                timeSinceAttack = 0f;
+            }
+            else if (myRb.linearVelocity == Vector2.zero)
+            {
+                myAn.SetTrigger("isIdle");
+            }
+        }
+
+        // Choose next action
         ChooseState(distanceToPlayer);
         if (currentState == BossState.Chasing)
         {
             ChasePlayer();
             myAn.SetBool("isWalking", true);
         }
-        else if(currentState == BossState.Attacking)
+        else if (currentState == BossState.Attacking)
         {
             ChooseAttack(distanceToPlayer, playerIsToRight);
             myAn.SetBool("isWalking", false);
         }
-        else if(currentState == BossState.Recovering)
+        else if (currentState == BossState.Recovering)
         {
             // Heal boss to full and remove a life
             myAn.SetBool("isWalking", false);
         }
-        else if(currentState == BossState.Dead)
+        else if (currentState == BossState.Dead)
         {
             DeathSequence();
         }
+        
     }
+    private void Flip()
+    {
+        transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
+    }
+
 
     private void ChooseState(float distanceToPlayer)
     {
-        if (currentHealth <= 0)
+        if (currentHealth <= 0 && livesLeft <= 0)
         {
             currentState = BossState.Dead;
+            DeathSequence();
         }
-        else if (currentHealth/maxHealth < 0.25 && livesLeft > 0)
+        else if (currentHealth / maxHealth < 0.25 && livesLeft > 0)
         {
             currentState = BossState.Recovering;
+            StartCoroutine(Recover());
         }
         else if (distanceToPlayer <= cleaveRange || (distanceToPlayer < projectileRange && projectileCooldown <= timeSinceAttack))
         {
@@ -123,13 +160,38 @@ public class EnemyBossScript : MonoBehaviour
         {
             currentState = BossState.Chasing;
         }
-
+        
     }
     private void DeathSequence()
     {
+        isBusy = true;
         myAn.SetTrigger("isDead");
-        Destroy(gameObject, 5f);
     }
+    private IEnumerator Recover()
+    {
+        // Play a healing animation, make boss immune to damage and heal it to full and reduce 1 life
+        isBusy = true;
+        myAn.SetBool("isIdle", true);
+
+        // Spawn some minions too cuz why not
+        SpawnMinion();
+        SpawnMinion();
+        SpawnMinion();
+
+        while (currentHealth < maxHealth)
+        {
+            ChangeHealth(5f);
+            yield return null;
+        }
+
+        livesLeft -= 1;
+        myRb.linearVelocity = Vector2.zero;
+        myAn.SetBool("isWalking", false);
+
+        timeSinceAttack = 0f;
+        myAn.SetTrigger("isAttack");
+    }
+
     private void ChasePlayer()
     {
         Vector2 direction = (player.transform.position - transform.position).normalized;
@@ -142,11 +204,6 @@ public class EnemyBossScript : MonoBehaviour
             // Run away
             myRb.linearVelocity = -direction * moveSpeed;
         }
-    }
-
-    private void Flip()
-    {
-        transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
     }
 
     private void ChooseAttack(float distanceToPlayer, bool playerIsToRight)
@@ -192,7 +249,29 @@ public class EnemyBossScript : MonoBehaviour
         isBusy = true;
     }
 
-    
+    // ---------------- Baby Slime Spawn "Attack" ----------------
+    private void SpawnMinion()
+    {
+        int randomChoice = Random.Range(1, 4);
+        GameObject minion;
+
+        if (randomChoice == 1)
+        {
+            minion = minion1;
+        }
+        else if (randomChoice == 2)
+        {
+            minion = minion2;
+        }
+        else
+        {
+            minion = minion3;
+        }
+
+        Instantiate(minion, transform.position, Quaternion.identity);
+    }
+
+    // ---------------- All 4 Boss attacks ---------------
     public void CleaveAttack()
     {
         AttackWithHitbox(cleaveRange, cleaveDamage, cleaveOffset);
@@ -247,6 +326,7 @@ public class EnemyBossScript : MonoBehaviour
         }
     }
 
+    // ------------- Reusable function for creating an attack hitbox and applying damage if player was within it ----------------
     private void AttackWithHitbox(float hitboxRadius, float damage, float offset)
     {
         Vector2 hitboxCenter = new Vector2(transform.position.x + offset * facingDirection, transform.position.y);
@@ -258,21 +338,55 @@ public class EnemyBossScript : MonoBehaviour
         }
     }
 
+    // --------- Public functions that are called at the end of animations -----------
     public void OnAttackAnimFinished()
     {
         isBusy = false;
         timeSinceAttack = 0f;
     }
+
+    public void OnHurtAnimFinished()
+    {
+        isBusy = false;
+    }
+
+    public void OnDeathAnimFinished()
+    {
+        Destroy(gameObject);
+    }
+
+    // ------------ Public health updater func ------------
     public void ChangeHealth(float amount)
     {
+        // Boss is immune while animated
+        if (isBusy)
+        {
+            return;
+        }
+
         if (amount < 0)
         {
-            myAn.SetTrigger("Hurt");
+            // Tiny stun so animation is played fully
+            if (transformedYet)
+            {
+                myAn.SetTrigger("Hurt");
+            }
+            else
+            {
+                myAn.SetTrigger("Hurt");
+            }
+            isBusy = true;
         }
         currentHealth += amount;
         if (currentHealth <= 0)
         {
             currentState = BossState.Dead;
+        }
+
+        // Cap its health to its max
+        else if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth;
         }
     }
 }
