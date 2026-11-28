@@ -99,6 +99,7 @@ public class LogicScript : MonoBehaviour
 
 public void ShowSelection(Action completed = null)
 {
+    player.SetActive(false);
     if (availablePowerUps == null || availablePowerUps.Count < cards.Length)
     {
         Debug.LogError("Add at least as many power-ups as there are cards.");
@@ -123,6 +124,7 @@ public void ShowSelection(Action completed = null)
         ApplyPowerUp(selected);
 
         selectionPanel.SetActive(false);
+        player.SetActive(true);
         Time.timeScale = 1f;
 
         onChoiceMade?.Invoke();

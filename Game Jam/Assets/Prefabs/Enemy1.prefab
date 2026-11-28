@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7342278367322266109}
   - component: {fileID: 3988558961240739605}
   - component: {fileID: 6100748512234143493}
+  - component: {fileID: 3614205707300269121}
   - component: {fileID: 6372155145149440967}
   m_Layer: 0
   m_Name: Enemy1
@@ -30,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 1144115475614235592}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.55, y: 0, z: 0}
+  m_LocalPosition: {x: 10.84, y: 2.81, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -214,15 +215,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4cc15b18992a444fb74c3df226f7ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  player: {fileID: 0}
   moveSpeed: 4
   health: 100
+--- !u!114 &3614205707300269121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144115475614235592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23502bd73fddd73429afdda3bf99a0d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackLogic
+  opponent: {fileID: 0}
+  attackRange: 2
+  projectile: {fileID: 0}
   attackCooldown: 1.5
   damage: 10
-  attackRange: 1.2
   canFireProjectiles: 0
   firePositionXOffset: 0.5
-  projectile: {fileID: 0}
+  attackDuration: 0.3
 --- !u!95 &6372155145149440967
 Animator:
   serializedVersion: 7

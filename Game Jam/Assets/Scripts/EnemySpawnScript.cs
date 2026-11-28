@@ -4,12 +4,13 @@ public class EnemySpawnScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private GameObject enemy;
-
+    [SerializeField] private GameObject enemies;
+    [SerializeField] private GameObject player;
+    [SerializeField] private GameObject myProjectile;
 
     private float spawnRate = 10f;
     private float timer = 0f;
-    [SerializeField] private GameObject enemies;
-    private Rigidbody2D enemyRb;
+    
     void Start()
     {
         
@@ -23,6 +24,9 @@ public class EnemySpawnScript : MonoBehaviour
         if (timer >= spawnRate)
         {
             GameObject newEnemy = Instantiate(enemy,gameObject.transform.position, Quaternion.identity, enemies.transform);
+            AttackLogic enemyScript = newEnemy.GetComponent<AttackLogic>();
+            enemyScript.opponent = player;
+            enemyScript.projectile = myProjectile;
             timer = 0f;
         }
 
