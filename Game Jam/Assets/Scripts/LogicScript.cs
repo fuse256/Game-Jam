@@ -26,11 +26,13 @@ public class LogicScript : MonoBehaviour
 
     private float timer = 0f;
     private PlayerScript playerScript;
+    private AttackLogic attackLogic;
     private int waveCount = 1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerScript = player.gameObject.GetComponent<PlayerScript>();
+        attackLogic = player.gameObject.GetComponent<AttackLogic>();
     }
 
     // Update is called once per frame
@@ -137,7 +139,7 @@ public void ShowSelection(Action completed = null)
         switch (selected.effect)
         {
             case PowerUpEffect.IncreaseDamage:
-                //add damage once coded
+                attackLogic.damage *= selected.amount;
                 break;
 
             case PowerUpEffect.IncreaseHealth:

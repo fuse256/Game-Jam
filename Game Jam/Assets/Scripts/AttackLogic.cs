@@ -17,7 +17,7 @@ public class AttackLogic : MonoBehaviour
 
 
     [SerializeField] private float attackCooldown = 1.5f;
-    [SerializeField] private float damage = 10;
+    [SerializeField] public float damage = 10;
     
     [SerializeField] private float firePositionXOffset = 0.5f;
     [SerializeField] public float attackDuration = 0.3f;
