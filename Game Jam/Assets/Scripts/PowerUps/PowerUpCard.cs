@@ -20,6 +20,7 @@ public class PowerUpCard : MonoBehaviour
 
     public void SetUp(PowerUp item, Action<PowerUp> selected)
     {
+
         powerUp = item;
         onSelected = selected;
 

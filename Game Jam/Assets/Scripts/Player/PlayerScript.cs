@@ -4,17 +4,19 @@ public class PlayerScript : MonoBehaviour
 {
     private Rigidbody2D myRb;
     private Animator myAn;
-    public float moveSpeed = 10f;
+    private AttackLogic myAtLog;
+    private float moveSpeed = 10f;
     private float takeDamageRate = 0.2f;
     private float enemyCollisionTimer = 0f;
     private bool isSliding = false;
     private float slideCooldown = 5f;
     private float slideDuration = 1f;
+    private float timeSinceAttack = 0f;
+    private float attackRange;
+    private AudioSource source;
     private float regenTimer = 0f;
     private float regenCooldown = 10f;
-    private AudioSource source;
-
-
+   
     [SerializeField] public float playerHealth = 100f;
     [SerializeField] public float playerMaxHealth = 100f;
     [SerializeField] private bool isDead = false;
@@ -28,6 +30,8 @@ public class PlayerScript : MonoBehaviour
         myRb = gameObject.GetComponent<Rigidbody2D>();
         source = gameObject.GetComponent<AudioSource>();
         myAn = gameObject.GetComponent<Animator>();
+        myAtLog = gameObject.GetComponent<AttackLogic>();
+        attackRange = myAtLog.attackRange;
     }
 
     // Update is called once per frame
@@ -35,19 +39,38 @@ public class PlayerScript : MonoBehaviour
     {
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
+        timeSinceAttack += Time.deltaTime;
+        if (gameObject.transform.localScale.x < 0 && horizontal > 0)
+        {
+            myAtLog.Flip(gameObject);
+        }
+        else if (gameObject.transform.localScale.x > 0 && horizontal < 0)
+        {
+            myAtLog.Flip(gameObject);
+        }
+
         myRb.linearVelocity = new Vector2(horizontal * moveSpeed, vertical * moveSpeed);
-        if (myRb.linearVelocity != Vector2.zero)
-        {
-            myAn.SetBool("isRun", true);
-        }
-        else
-        {
-            myAn.SetBool("isRun", false);
-        }
+        
         if (Input.GetKeyDown("space") && isSliding == false && slideCooldownTimer >= slideCooldown)
         {
             Slide();
             slideCooldownTimer = 0f;
+        }
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            myAtLog.PlayerMeleeAttack(timeSinceAttack);
+            timeSinceAttack = myAtLog.ResetAttackTime(timeSinceAttack);
+        }
+
+        if (Input.GetMouseButtonDown(1))
+        {
+            Vector3 mouseGamePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            mouseGamePos.z = transform.position.z;
+            //in the direction of the line from where the mouse clicked to player
+            Vector2 direction = (mouseGamePos - transform.position).normalized;
+            myAtLog.RangedAttack(direction, timeSinceAttack, true);
+            timeSinceAttack = myAtLog.ResetAttackTime(timeSinceAttack);
         }
 
         if (isSliding == true)
@@ -96,10 +119,6 @@ public class PlayerScript : MonoBehaviour
     // This function can be used for taking damage or for healing (damage should be negative)
     public void ChangeHealth(float amount)
     {
-        if (amount < 0)
-        {
-            myAn.SetTrigger("isHurt");
-        }
         playerHealth += amount;
         if (playerHealth <= 0)
         {
@@ -107,6 +126,11 @@ public class PlayerScript : MonoBehaviour
             isDead = true;
             playerHealth = 0;
         }
+        else if (amount < 0)
+        {
+            myAn.SetTrigger("isHurt");
+        }
+
     }
 
     public bool GetIsSliding()
