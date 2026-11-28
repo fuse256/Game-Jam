@@ -16,6 +16,7 @@ public class Enemy1Script : MonoBehaviour
     private bool canFireProjectiles;
     private float timeSinceAttack = 0f;
     private GameObject opponent;
+    [SerializeField] private bool spriteFacesRight = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,7 +41,8 @@ public class Enemy1Script : MonoBehaviour
 
         timeSinceAttack += Time.deltaTime;
 
-        if (opponentIsToRight && transform.localScale.x < 0 || !opponentIsToRight && transform.localScale.x > 0)
+        if ((spriteFacesRight && (opponentIsToRight && transform.localScale.x < 0 || !opponentIsToRight && transform.localScale.x > 0)) ||
+             (!spriteFacesRight && (opponentIsToRight && transform.localScale.x > 0 || !opponentIsToRight && transform.localScale.x < 0)))
         {
             myAtLog.Flip(gameObject);
         }
