@@ -117,6 +117,10 @@ public class AttackLogic : MonoBehaviour
                     {
                         enemyScript.ChangeHealth(-damage);
                     }
+                    if (enemy.TryGetComponent(out EnemyBossScript bossScript))
+                    {
+                        bossScript.ChangeHealth(-damage);
+                    }
 
                 }
             }
