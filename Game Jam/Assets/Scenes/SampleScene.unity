@@ -266,6 +266,8 @@ MonoBehaviour:
   slideDurationTimer: 0
   slideCooldownTimer: 5
   slideSound: {fileID: 8300000, guid: 19a6ff6c7e0c20448b8e128d6d3c66d1, type: 3}
+  gunSound: {fileID: 8300000, guid: 874cd6aab9e25d145bf354d831e4fd56, type: 3}
+  meleeSound: {fileID: 8300000, guid: 59f207b0e6cf0744cb4ac4a3b7c06ccf, type: 3}
 --- !u!212 &71788456
 SpriteRenderer:
   serializedVersion: 3
@@ -1921,6 +1923,9 @@ MonoBehaviour:
   background: {fileID: 610877100}
   slideText: {fileID: 359145799}
   slideUI: {fileID: 772619784}
+  backgroundMusic: {fileID: 8300000, guid: fa73ff4009f3a5a46abc46731856c28c, type: 3}
+  bossFightMusic: {fileID: 8300000, guid: c8e112fb2eb9e094290e5ae656d18bf0, type: 3}
+  musicManager: {fileID: 1330875851}
   selectionPanel: {fileID: 1044256957}
   cards:
   - {fileID: 1526686629}
@@ -2057,11 +2062,11 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0
+  near clip plane: 0.01
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 7
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2857,8 +2862,8 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 34
-    OrthographicSize: 5
-    NearClipPlane: 0
+    OrthographicSize: 7
+    NearClipPlane: 0.01
     FarClipPlane: 1000
     Dutch: 0
     ModeOverride: 0

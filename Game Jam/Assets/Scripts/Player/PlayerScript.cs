@@ -23,6 +23,9 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private float slideDurationTimer = 0f;
     [SerializeField] private float slideCooldownTimer = 5f;
     [SerializeField] private AudioClip slideSound;
+    [SerializeField] private AudioClip gunSound;
+    [SerializeField] private AudioClip meleeSound;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -59,7 +62,7 @@ public class PlayerScript : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
-            myAtLog.PlayerMeleeAttack(timeSinceAttack);
+            myAtLog.PlayerMeleeAttack(timeSinceAttack, source, meleeSound);
             timeSinceAttack = myAtLog.ResetAttackTime(timeSinceAttack);
         }
 
@@ -69,7 +72,7 @@ public class PlayerScript : MonoBehaviour
             mouseGamePos.z = transform.position.z;
             //in the direction of the line from where the mouse clicked to player
             Vector2 direction = (mouseGamePos - transform.position).normalized;
-            myAtLog.RangedAttack(direction, timeSinceAttack, true);
+            myAtLog.RangedAttack(direction, timeSinceAttack, true, source, gunSound);
             timeSinceAttack = myAtLog.ResetAttackTime(timeSinceAttack);
         }
 

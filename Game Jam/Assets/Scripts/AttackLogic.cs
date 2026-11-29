@@ -24,11 +24,14 @@ public class AttackLogic : MonoBehaviour
 
     
 
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         myRb = gameObject.GetComponent<Rigidbody2D>();
         myAn = gameObject.GetComponent<Animator>();
+        
     }
 
     // Update is called once per frame
@@ -91,11 +94,13 @@ public class AttackLogic : MonoBehaviour
         }
     }
 
-    public void PlayerMeleeAttack(float timeSinceAttack)
+    public void PlayerMeleeAttack(float timeSinceAttack, AudioSource src, AudioClip meleeSound)
     {
         if (timeSinceAttack >= attackCooldown)
         {
             myAn.SetTrigger("isMelee");
+            src.clip = meleeSound;
+            src.Play();
             List<GameObject> AllChildren = new List<GameObject> { };
             foreach (Transform child in opponent.transform)
             {
@@ -128,18 +133,24 @@ public class AttackLogic : MonoBehaviour
     }
 
 
-    public void RangedAttack(Vector2 direction, float timeSinceAttack, bool isPlayer)
+    public void RangedAttack(Vector2 direction, float timeSinceAttack, bool isPlayer,AudioSource src = null, AudioClip gunSound=null)
     {
         if (!canFireProjectiles || projectile == null)
         {
             return;
         }
 
+        
+
+
         if (timeSinceAttack >= attackCooldown)
         {
             if (isPlayer == true)
             {
                 myAn.SetTrigger("isRangedAttack");
+                src.clip = gunSound;
+                src.Play();
+                
             }
             else
             {

@@ -19,7 +19,10 @@ public class LogicScript : MonoBehaviour
     [SerializeField] private GameObject background;
     [SerializeField] private TextMeshProUGUI slideText;
     [SerializeField] private GameObject slideUI;
-    
+    [SerializeField] private AudioClip backgroundMusic;
+    [SerializeField] private AudioClip bossFightMusic;
+    [SerializeField] private GameObject musicManager;
+
 
     [SerializeField] private GameObject selectionPanel;
     [SerializeField] private PowerUpCard[] cards;
@@ -33,18 +36,30 @@ public class LogicScript : MonoBehaviour
     private int enemiesToSpawn = 5;
     private int defaultEnemies = 5;
     private bool justMadeNewWave = true;
+    private AudioSource soundSource;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerScript = player.GetComponent<PlayerScript>();
         attackLogic = player.GetComponent<AttackLogic>();
         enemySpawnScript = enemySpawners.GetComponent<EnemySpawnScript>();
+        soundSource = musicManager.GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (waveCount % 5 == 0 && soundSource.clip != bossFightMusic)
+        {
+            soundSource.clip = bossFightMusic;
+            soundSource.Play();
+        }
+        else if (waveCount % 5 != 0 && soundSource.clip == bossFightMusic)
+        {
+            soundSource.clip = backgroundMusic;
+            soundSource.Play();
+        }
 
         if (playerScript.GetDead() == true)
         {
