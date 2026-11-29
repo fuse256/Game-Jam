@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4226847640008997456}
   - component: {fileID: 454416736937868990}
   - component: {fileID: 8511812213711197744}
+  - component: {fileID: 2222598638794144609}
   m_Layer: 7
   m_Name: EnemyBoss
   m_TagString: Boss
@@ -87,10 +88,10 @@ SpriteRenderer:
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4753702385071775785, guid: 32e79da6545743f42a6cfdda1ec8189c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.2, y: 0.29}
+  m_Size: {x: 0.8, y: 2.0666666}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -119,7 +120,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
@@ -184,7 +185,7 @@ PolygonCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1.3333334, y: 1.9333333}
-    newSize: {x: 0.2, y: 0.29}
+    newSize: {x: 0.8, y: 2.0666666}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -256,7 +257,50 @@ MonoBehaviour:
   minion1: {fileID: 0}
   minion2: {fileID: 0}
   minion3: {fileID: 0}
-  projectile: {fileID: 0}
+  bossProjectile: {fileID: 0}
+  minionProjectile: {fileID: 0}
+  enemies: {fileID: 0}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  moveSpeed: 5
+  maxHealth: 500
+  currentHealth: 1
+  livesLeft: 3
+  meleeCooldown: 2.5
+  projectileCooldown: 7.5
+  cleaveDamage: 20
+  smashDamage: 15
+  fireBreathDamage: 35
+  spellDamage: 10
+  cleaveRange: 6
+  projectileRange: 9
+  smashRange: 7
+  fireBreathRange: 9
+  cleaveOffset: 3
+  smashOffset: 0
+  fireBreathOffset: 4.5
+  spellOffset: 2
+  transformedYet: 0
+--- !u!114 &2222598638794144609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5476574113483674708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0857fba9afa664e91ace59cdbd0b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBossScript
+  player: {fileID: 0}
+  minion1: {fileID: 0}
+  minion2: {fileID: 0}
+  minion3: {fileID: 0}
+  bossProjectile: {fileID: 0}
+  minionProjectile: {fileID: 0}
+  enemies: {fileID: 0}
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
