@@ -12,10 +12,9 @@ GameObject:
   - component: {fileID: 3186799881756266940}
   - component: {fileID: 8232990667647723525}
   - component: {fileID: 4226847640008997456}
-  - component: {fileID: 6916563297703982550}
   - component: {fileID: 454416736937868990}
-  - component: {fileID: 7090624894826165401}
-  m_Layer: 0
+  - component: {fileID: 8511812213711197744}
+  m_Layer: 7
   m_Name: EnemyBoss
   m_TagString: Boss
   m_Icon: {fileID: 0}
@@ -91,7 +90,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.3333334, y: 1.9333333}
+  m_Size: {x: 0.2, y: 0.29}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -134,7 +133,7 @@ Animator:
   m_GameObject: {fileID: 5476574113483674708}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: da4cea8a02b47ee4bb41c6b0a9ef6404, type: 2}
+  m_Controller: {fileID: 9100000, guid: 99a6833f3550b8a4180179c84477b5df, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -146,26 +145,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6916563297703982550
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5476574113483674708}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23502bd73fddd73429afdda3bf99a0d3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AttackLogic
-  opponent: {fileID: 0}
-  attackRange: 4
-  projectile: {fileID: 0}
-  canFireProjectiles: 0
-  attackCooldown: 1.5
-  damage: 40
-  firePositionXOffset: 0.5
-  attackDuration: 0.3
 --- !u!60 &454416736937868990
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -205,7 +184,7 @@ PolygonCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1.3333334, y: 1.9333333}
-    newSize: {x: 1.3333334, y: 1.9333333}
+    newSize: {x: 0.2, y: 0.29}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -261,7 +240,7 @@ PolygonCollider2D:
       - {x: 1.4666667, y: -1.1333334}
       - {x: 1.5333334, y: -1}
   m_UseDelaunayMesh: 1
---- !u!114 &7090624894826165401
+--- !u!114 &8511812213711197744
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -270,9 +249,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 5476574113483674708}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c4cc15b18992a444fb74c3df226f7ad7, type: 3}
+  m_Script: {fileID: 11500000, guid: 4d0857fba9afa664e91ace59cdbd0b57, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy1Script
-  moveSpeed: 2
-  health: 200
-  spriteFacesRight: 1
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBossScript
+  player: {fileID: 0}
+  minion1: {fileID: 0}
+  minion2: {fileID: 0}
+  minion3: {fileID: 0}
+  projectile: {fileID: 0}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  moveSpeed: 5
+  maxHealth: 500
+  currentHealth: 1
+  livesLeft: 3
+  meleeCooldown: 2.5
+  projectileCooldown: 7.5
+  cleaveDamage: 20
+  smashDamage: 15
+  fireBreathDamage: 35
+  spellDamage: 10
+  cleaveRange: 6
+  projectileRange: 9
+  smashRange: 7
+  fireBreathRange: 9
+  cleaveOffset: 3
+  smashOffset: 0
+  fireBreathOffset: 4.5
+  spellOffset: 2
+  transformedYet: 0

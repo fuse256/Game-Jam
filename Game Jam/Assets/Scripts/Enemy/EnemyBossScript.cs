@@ -6,11 +6,15 @@ using System.Collections;
 
 public class EnemyBossScript : MonoBehaviour
 {
-    [SerializeField] private GameObject player;
+    public GameObject player;
+    public GameObject minion1;
+    public GameObject minion2;
+    public GameObject minion3;
+    public GameObject bossProjectile;
+    public GameObject minionProjectile;
+    public GameObject enemies;
+
     [SerializeField] private LayerMask playerLayer;
-    [SerializeField] private GameObject minion1;
-    [SerializeField] private GameObject minion2;
-    [SerializeField] private GameObject minion3;
 
     private Vector3 playerPos;
     private Rigidbody2D myRb;
@@ -46,7 +50,7 @@ public class EnemyBossScript : MonoBehaviour
 
 
     // Extra
-    [SerializeField] private GameObject projectile;
+    
     [SerializeField] private bool transformedYet = false;
     private float timeSinceAttack = 0f;
 
@@ -268,7 +272,10 @@ public class EnemyBossScript : MonoBehaviour
             minion = minion3;
         }
 
-        Instantiate(minion, transform.position, Quaternion.identity);
+        GameObject enemy = Instantiate(minion, transform.position, Quaternion.identity, enemies.transform);
+        AttackLogic enemyScript = enemy.GetComponent<AttackLogic>();
+        enemyScript.opponent = player;
+        enemyScript.projectile = minionProjectile;
     }
 
     // ---------------- All 4 Boss attacks ---------------
@@ -306,7 +313,7 @@ public class EnemyBossScript : MonoBehaviour
 
     public void SpellAttack()
     {
-        if (projectile == null)
+        if (bossProjectile == null)
         {
             return;
         }
@@ -322,7 +329,7 @@ public class EnemyBossScript : MonoBehaviour
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
 
-            Instantiate(projectile, projectileSpawn, rotation);
+            Instantiate(bossProjectile, projectileSpawn, rotation);
         }
     }
 

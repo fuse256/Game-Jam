@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6363095382199419279}
   - component: {fileID: 3607169153055394343}
   - component: {fileID: 1734345183044254185}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy3
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -207,6 +207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveSpeed: 4
   health: 100
+  spriteFacesRight: 1
 --- !u!114 &3607169153055394343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,11 +221,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackLogic
   opponent: {fileID: 0}
-  attackRange: 2
+  attackRange: 1.8
   projectile: {fileID: 0}
+  canFireProjectiles: 0
   attackCooldown: 1.5
   damage: 10
-  canFireProjectiles: 0
   firePositionXOffset: 0.5
   attackDuration: 0.3
 --- !u!95 &1734345183044254185

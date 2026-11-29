@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6591328295144641373}
   - component: {fileID: 9065970350721597248}
   - component: {fileID: 2538502885232567709}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -216,6 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveSpeed: 4
   health: 100
+  spriteFacesRight: 1
 --- !u!95 &2538502885232567709
 Animator:
   serializedVersion: 7

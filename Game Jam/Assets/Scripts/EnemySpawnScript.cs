@@ -12,8 +12,9 @@ public class EnemySpawnScript : MonoBehaviour
     [SerializeField] private GameObject enemy3;
     [SerializeField] private GameObject enemies;
     [SerializeField] private GameObject boss;
-    [SerializeField] private GameObject player;
+    [SerializeField] private GameObject myPlayer;
     [SerializeField] private GameObject myProjectile;
+    [SerializeField] private GameObject myBossProjectile;
     [SerializeField] private LogicScript myLog;
 
     private float spawnRate = 10f;
@@ -63,7 +64,7 @@ public class EnemySpawnScript : MonoBehaviour
                 
                 timer += Time.deltaTime;
                 
-                if (timer >= spawnInterval)
+                if (timer >= spawnInterval || enemySpawnCount == 1)
                 {
                     
                     if (currentSpawnerIndex == AllChildren.Count)
@@ -87,9 +88,27 @@ public class EnemySpawnScript : MonoBehaviour
                     }
 
                     GameObject newEnemy = Instantiate(enemy, spawner.transform.position, Quaternion.identity, enemies.transform);
-                    AttackLogic enemyScript = newEnemy.GetComponent<AttackLogic>();
-                    enemyScript.opponent = player;
-                    enemyScript.projectile = myProjectile;
+                    
+                    EnemyBossScript bossScript;
+                    if (isBossFight == true)
+                    {
+                        
+                        bossScript = newEnemy.GetComponent<EnemyBossScript>();
+                        bossScript.player = myPlayer;
+                        bossScript.minion1 = enemy1;
+                        bossScript.minion2 = enemy2;
+                        bossScript.minion3 = enemy3;
+                        bossScript.minionProjectile = myProjectile;
+                        bossScript.bossProjectile = myBossProjectile;
+                        bossScript.enemies = enemies;
+                    }
+                    else
+                    {
+                        AttackLogic enemyScript = newEnemy.GetComponent<AttackLogic>();
+                        enemyScript.opponent = myPlayer;
+                        enemyScript.projectile = myProjectile;
+                    }
+                        
                     timer = 0f;
                     currentlySpawned += 1;
                     currentSpawnerIndex += 1;

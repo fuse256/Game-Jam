@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6100748512234143493}
   - component: {fileID: 3614205707300269121}
   - component: {fileID: 6372155145149440967}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -217,6 +217,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveSpeed: 4
   health: 100
+  spriteFacesRight: 1
 --- !u!114 &3614205707300269121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,9 +233,9 @@ MonoBehaviour:
   opponent: {fileID: 0}
   attackRange: 2
   projectile: {fileID: 0}
+  canFireProjectiles: 0
   attackCooldown: 1.5
   damage: 10
-  canFireProjectiles: 0
   firePositionXOffset: 0.5
   attackDuration: 0.3
 --- !u!95 &6372155145149440967
