@@ -75,18 +75,17 @@ public class EnemyBossScript : MonoBehaviour
 
         // 0.1 is a buffer value, sometimes the enemy flipped direction for no reason (likely went beyond the player's x)
         bool playerIsToRight = playerPos.x > (transform.position.x + 0.1);
-
         timeSinceAttack += Time.deltaTime;
-
-        if (playerIsToRight && transform.localScale.x < 0 || !playerIsToRight && transform.localScale.x > 0)
-        {
-            Flip();
-        }
 
         // Don't start doing another action, until the current one is completed.
         if (isBusy)
         {
             return;
+        }
+
+        if (playerIsToRight && transform.localScale.x < 0 || !playerIsToRight && transform.localScale.x > 0)
+        {
+            Flip();
         }
 
         // If its still a baby slime, do these limited actions
@@ -366,7 +365,7 @@ public class EnemyBossScript : MonoBehaviour
     public void ChangeHealth(float amount)
     {
         // Boss is immune while animated
-        if (isBusy)
+        if (isBusy && currentState != BossState.Recovering)
         {
             return;
         }
@@ -385,13 +384,9 @@ public class EnemyBossScript : MonoBehaviour
             isBusy = true;
         }
         currentHealth += amount;
-        if (currentHealth <= 0)
-        {
-            currentState = BossState.Dead;
-        }
 
         // Cap its health to its max
-        else if (currentHealth > maxHealth)
+        if (currentHealth > maxHealth)
         {
             currentHealth = maxHealth;
         }
