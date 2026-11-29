@@ -22,6 +22,8 @@ public class LogicScript : MonoBehaviour
     [SerializeField] private GameObject slideUI;
     [SerializeField] private AudioClip backgroundMusic;
     [SerializeField] private AudioClip bossFightMusic;
+    [SerializeField] private AudioClip startGameMusic;
+    [SerializeField] private AudioClip gameOverMusic;
     [SerializeField] private GameObject musicManager;
     [SerializeField] private GameObject keybindsScreen;
 
@@ -52,6 +54,19 @@ public class LogicScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!(startGame.activeSelf) && soundSource.clip == startGameMusic && !(keybindsScreen.activeSelf))
+        {
+            soundSource.clip = backgroundMusic;
+            soundSource.Play();
+        }
+
+        if ((endGame.activeSelf) && soundSource.clip == backgroundMusic) 
+        {
+            soundSource.clip = gameOverMusic;
+            soundSource.Play();
+        }
+
+        
         if (waveCount % 5 == 0 && soundSource.clip != bossFightMusic)
         {
             soundSource.clip = bossFightMusic;
