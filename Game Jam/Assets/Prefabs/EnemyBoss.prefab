@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 4226847640008997456}
   - component: {fileID: 454416736937868990}
   - component: {fileID: 8511812213711197744}
-  - component: {fileID: 2222598638794144609}
   m_Layer: 7
   m_Name: EnemyBoss
   m_TagString: Boss
@@ -242,47 +241,6 @@ PolygonCollider2D:
       - {x: 1.5333334, y: -1}
   m_UseDelaunayMesh: 1
 --- !u!114 &8511812213711197744
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5476574113483674708}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0857fba9afa664e91ace59cdbd0b57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBossScript
-  player: {fileID: 0}
-  minion1: {fileID: 0}
-  minion2: {fileID: 0}
-  minion3: {fileID: 0}
-  bossProjectile: {fileID: 0}
-  minionProjectile: {fileID: 0}
-  enemies: {fileID: 0}
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  moveSpeed: 5
-  maxHealth: 500
-  currentHealth: 1
-  livesLeft: 3
-  meleeCooldown: 2.5
-  projectileCooldown: 7.5
-  cleaveDamage: 20
-  smashDamage: 15
-  fireBreathDamage: 35
-  spellDamage: 10
-  cleaveRange: 6
-  projectileRange: 9
-  smashRange: 7
-  fireBreathRange: 9
-  cleaveOffset: 3
-  smashOffset: 0
-  fireBreathOffset: 4.5
-  spellOffset: 2
-  transformedYet: 0
---- !u!114 &2222598638794144609
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
