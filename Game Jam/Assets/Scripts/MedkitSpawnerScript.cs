@@ -17,12 +17,15 @@ public class MedkitSpawnerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        timer += Time.deltaTime;
-
-        if (timer >= spawnRate)
+        if (player.activeSelf)
         {
-            SpawnMedkit();
-            timer = 0f;
+            timer += Time.deltaTime;
+
+            if (timer >= spawnRate)
+            {
+                SpawnMedkit();
+                timer = 0f;
+            }
         }
     }
 

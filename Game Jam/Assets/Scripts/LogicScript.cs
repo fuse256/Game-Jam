@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class LogicScript : MonoBehaviour
 {
@@ -22,6 +23,7 @@ public class LogicScript : MonoBehaviour
     [SerializeField] private AudioClip backgroundMusic;
     [SerializeField] private AudioClip bossFightMusic;
     [SerializeField] private GameObject musicManager;
+    [SerializeField] private GameObject keybindsScreen;
 
 
     [SerializeField] private GameObject selectionPanel;
@@ -81,7 +83,7 @@ public class LogicScript : MonoBehaviour
             UpdateEnemySpawnCount();
             justMadeNewWave = true;
             waveText.text = "Wave: " + waveCount.ToString();
-            gameOverWaveText.text = "You made it to wave " + waveCount.ToString() + "!";
+            gameOverWaveText.text = "You made it to wave " + waveCount.ToString();
         }
 
         if (justMadeNewWave == true)
@@ -120,6 +122,23 @@ public class LogicScript : MonoBehaviour
 
     }
 
+    public void OnKeybindsClick()
+    {
+        keybindsScreen.SetActive(true);
+        startGame.SetActive(false);
+    }
+
+    public void OnKeybindsExitClick()
+    {
+        keybindsScreen.SetActive(false);
+        startGame.SetActive(true);
+    }
+
+    public void OnPlayAgainClick()
+    {
+        SceneManager.LoadScene("SampleScene");
+    }
+
     public void OnStartClick()
     {
         startGame.SetActive(false);
@@ -130,6 +149,7 @@ public class LogicScript : MonoBehaviour
         enemySpawners.SetActive(true);
         waveUI.SetActive(true);
         background.SetActive(true);
+        
     }
 
  private Action onChoiceMade;
@@ -169,24 +189,29 @@ public int GetNumberOfBosses()
     }
 public void ShowSelection(Action completed = null)
 {
-    player.SetActive(false);
-    if (availablePowerUps == null || availablePowerUps.Count < cards.Length)
+    if (player.activeSelf)
     {
-        Debug.LogError("Add at least as many power-ups as there are cards.");
-        return;
+        player.SetActive(false);
+        if (availablePowerUps == null || availablePowerUps.Count < cards.Length)
+        {
+            Debug.LogError("Add at least as many power-ups as there are cards.");
+            return;
+        }
+
+        onChoiceMade = completed;
+        selectionPanel.SetActive(true);
+        Time.timeScale = 0f;
+
+        var remaining = new List<PowerUp>(availablePowerUps);
+
+        foreach (PowerUpCard card in cards)
+        {
+            PowerUp choice = GetRandomPowerUp(remaining);
+            card.SetUp(choice, Choose);
+        }
+
     }
 
-    onChoiceMade = completed;
-    selectionPanel.SetActive(true);
-    Time.timeScale = 0f;
-
-    var remaining = new List<PowerUp>(availablePowerUps);
-
-    foreach (PowerUpCard card in cards)
-    {
-        PowerUp choice = GetRandomPowerUp(remaining);
-        card.SetUp(choice, Choose);
-    }
 }
 
     private void Choose(PowerUp selected)
