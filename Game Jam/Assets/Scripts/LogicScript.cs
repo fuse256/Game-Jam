@@ -96,6 +96,10 @@ public class LogicScript : MonoBehaviour
             waveCount += 1;
             enemySpawnScript.ResetSpawnCounter();
             UpdateEnemySpawnCount();
+            if ((waveCount - 1) % 5 == 0)
+            {
+                UpdateDefaultEnemies();
+            }
             justMadeNewWave = true;
             waveText.text = "Wave: " + waveCount.ToString();
             gameOverWaveText.text = "You made it to wave " + waveCount.ToString();
@@ -192,10 +196,14 @@ public bool GetIsBossFight()
     {
         if (waveCount % 5 == 0)
         {
-            defaultEnemies += 5;
             return true;
         }
         return false;
+    }
+
+public void UpdateDefaultEnemies()
+    {
+        defaultEnemies += 5;
     }
 
 public int GetNumberOfBosses()

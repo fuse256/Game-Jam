@@ -292,7 +292,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ae64ba5d2c8cef4e8c67614131a79f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
-  playerHealth: 100
+  playerHealth: 10000
   moveSpeed: 10
   playerMaxHealth: 10000
   isDead: 0
