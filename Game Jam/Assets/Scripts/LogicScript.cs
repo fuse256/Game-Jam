@@ -19,6 +19,7 @@ public class LogicScript : MonoBehaviour
     [SerializeField] private GameObject background;
     [SerializeField] private TextMeshProUGUI slideText;
     [SerializeField] private GameObject slideUI;
+    
 
     [SerializeField] private GameObject selectionPanel;
     [SerializeField] private PowerUpCard[] cards;
@@ -27,17 +28,23 @@ public class LogicScript : MonoBehaviour
     private float timer = 0f;
     private PlayerScript playerScript;
     private AttackLogic attackLogic;
+    private EnemySpawnScript enemySpawnScript;
     private int waveCount = 1;
+    private int enemiesToSpawn = 5;
+    private int defaultEnemies = 5;
+    private bool justMadeNewWave = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerScript = player.gameObject.GetComponent<PlayerScript>();
-        attackLogic = player.gameObject.GetComponent<AttackLogic>();
+        playerScript = player.GetComponent<PlayerScript>();
+        attackLogic = player.GetComponent<AttackLogic>();
+        enemySpawnScript = enemySpawners.GetComponent<EnemySpawnScript>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        
 
         if (playerScript.GetDead() == true)
         {
@@ -51,11 +58,23 @@ public class LogicScript : MonoBehaviour
         float currentPlayerHealth = playerScript.GetPlayerHealth();
         float currentPlayerMaxHealth = playerScript.GetPlayerMaxHealth();
         playerHealthText.text = "Health: " + currentPlayerHealth.ToString() + "/" + currentPlayerMaxHealth.ToString();
-        if (enemies.transform.childCount == 0 && playerScript.GetDead() == false)
+        
+        if (enemies.transform.childCount == 0 && playerScript.GetDead() == false && enemySpawnScript.AllEnemiesSpawned() == true && justMadeNewWave == false)
         {
             waveCount += 1;
+            enemySpawnScript.ResetSpawnCounter();
+            UpdateEnemySpawnCount();
+            justMadeNewWave = true;
             waveText.text = "Wave: " + waveCount.ToString();
             gameOverWaveText.text = "You made it to wave " + waveCount.ToString() + "!";
+        }
+
+        if (justMadeNewWave == true)
+        {
+            if (enemies.transform.childCount > 0)
+            {
+                justMadeNewWave = false;
+            }
         }
 
         if (playerScript.GetIsSliding() == false && startGame.activeSelf == false)
@@ -100,6 +119,39 @@ public class LogicScript : MonoBehaviour
 
  private Action onChoiceMade;
 
+
+public int GetCurrentWave()
+    {
+        return waveCount;
+    }
+
+private void UpdateEnemySpawnCount()
+    {
+        enemiesToSpawn += 5;
+    }
+public int GetEnemySpawnCount()
+    {
+        if ((waveCount - 1) % 5 == 0)
+        {
+            enemiesToSpawn = defaultEnemies;
+        }
+        return enemiesToSpawn;
+    }
+
+public bool GetIsBossFight()
+    {
+        if (waveCount % 5 == 0)
+        {
+            defaultEnemies += 5;
+            return true;
+        }
+        return false;
+    }
+
+public int GetNumberOfBosses()
+    {
+        return (waveCount / 5);
+    }
 public void ShowSelection(Action completed = null)
 {
     player.SetActive(false);

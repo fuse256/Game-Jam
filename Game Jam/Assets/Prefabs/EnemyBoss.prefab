@@ -86,12 +86,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1219578371768908172, guid: 7c7c6f14a9957c24688789b77989bb94, type: 3}
+  m_Sprite: {fileID: -4753702385071775785, guid: 32e79da6545743f42a6cfdda1ec8189c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.77, y: 0.62}
+  m_Size: {x: 1.3333334, y: 1.9333333}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -161,9 +161,9 @@ MonoBehaviour:
   opponent: {fileID: 0}
   attackRange: 4
   projectile: {fileID: 0}
+  canFireProjectiles: 0
   attackCooldown: 1.5
   damage: 40
-  canFireProjectiles: 0
   firePositionXOffset: 0.5
   attackDuration: 0.3
 --- !u!60 &454416736937868990
@@ -204,8 +204,8 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.4666667, y: 6.5333333}
-    newSize: {x: 0.77, y: 0.62}
+    oldSize: {x: 1.3333334, y: 1.9333333}
+    newSize: {x: 1.3333334, y: 1.9333333}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -275,3 +275,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1Script
   moveSpeed: 2
   health: 200
+  spriteFacesRight: 1
