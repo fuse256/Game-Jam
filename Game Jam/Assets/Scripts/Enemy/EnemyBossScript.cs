@@ -268,7 +268,8 @@ public class EnemyBossScript : MonoBehaviour
             minion = minion3;
         }
 
-        Instantiate(minion, transform.position, Quaternion.identity);
+        GameObject newMinion = Instantiate(minion, transform.position, Quaternion.identity);
+        newMinion.SetActive(true);
     }
 
     // ---------------- All 4 Boss attacks ---------------
