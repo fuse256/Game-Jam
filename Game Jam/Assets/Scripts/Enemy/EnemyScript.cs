@@ -73,6 +73,8 @@ public class Enemy1Script : MonoBehaviour
         {
             ChasePlayer(direction);
         }
+
+        EnemySeperation();
     }
 
  
@@ -82,6 +84,27 @@ public class Enemy1Script : MonoBehaviour
         myRb.linearVelocity = direction * moveSpeed;
     }
 
+    private void EnemySeperation()
+    {
+        Collider2D[] nearbyHitboxes = Physics2D.OverlapCircleAll(transform.position, 2f);
+        foreach (Collider2D col in nearbyHitboxes)
+        {
+            if (col.gameObject != gameObject)
+            {
+                Vector2 difference = (transform.position - col.transform.position);
+                Vector2 pushDir = difference.normalized;
+                float distance = difference.magnitude;
+
+                float pushFactor = (2f - distance) * 2.5f;
+                if(pushFactor < 0)
+                {
+                    pushFactor = 0;
+                }
+
+                myRb.linearVelocity += pushDir * pushFactor;
+            }
+        }
+    }
     
     public void ChangeHealth(float amount)
     {
