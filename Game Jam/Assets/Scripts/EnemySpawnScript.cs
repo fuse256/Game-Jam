@@ -24,9 +24,12 @@ public class EnemySpawnScript : MonoBehaviour
         if (timer >= spawnRate)
         {
             GameObject newEnemy = Instantiate(enemy,gameObject.transform.position, Quaternion.identity, enemies.transform);
+            Debug.Log("Spawned Boss");
+            /*
             AttackLogic enemyScript = newEnemy.GetComponent<AttackLogic>();
             enemyScript.opponent = player;
             enemyScript.projectile = myProjectile;
+            */
             timer = 0f;
         }
 

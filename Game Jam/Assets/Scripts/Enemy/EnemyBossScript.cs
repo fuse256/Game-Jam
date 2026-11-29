@@ -18,8 +18,8 @@ public class EnemyBossScript : MonoBehaviour
 
     // Stats
     [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float maxHealth = 500f;
-    [SerializeField] private float currentHealth = 500f;
+    [SerializeField] private float maxHealth = 100f;
+    [SerializeField] private float currentHealth = 100f;
     [SerializeField] private int livesLeft = 3;
 
     // Attack Cooldowns
@@ -54,7 +54,7 @@ public class EnemyBossScript : MonoBehaviour
     public enum BossState {Chasing, Attacking, Recovering, Dead};
     private BossState currentState = BossState.Chasing;
     private bool isBusy = false;
-    private float facingDirection = 1;
+    private float facingDirection = -1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -89,13 +89,10 @@ public class EnemyBossScript : MonoBehaviour
         if (!transformedYet)
         {
             ChasePlayer();
-            myAn.SetBool("isWalking", true);
 
             if (currentHealth <= 0)
             {
-                isBusy = true;
-                myAn.SetTrigger("isTransforming");
-                transformedYet = true;
+                BossTransform();
             }
             else if (timeSinceAttack >= 7f)
             {
@@ -105,12 +102,20 @@ public class EnemyBossScript : MonoBehaviour
                 SpawnMinion();
                 timeSinceAttack = 0f;
             }
-            else if (myRb.linearVelocity == Vector2.zero)
+
+            if (myRb.linearVelocity.sqrMagnitude < 0.01f)
             {
-                myAn.SetTrigger("isIdle");
+                myAn.SetBool("isWalking", false);
             }
+            else
+            {
+                myAn.SetBool("isWalking", true);
+            }
+
+            return; // Skip rest of code while baby slime
         }
 
+        // The rest of this code is for its actual boss mode
         // Choose next action
         ChooseState(distanceToPlayer);
         if (currentState == BossState.Chasing)
@@ -171,8 +176,8 @@ public class EnemyBossScript : MonoBehaviour
     {
         // Play a healing animation, make boss immune to damage and heal it to full and reduce 1 life
         isBusy = true;
-        myAn.SetBool("isIdle", true);
-
+        myRb.linearVelocity = Vector2.zero;
+        
         // Spawn some minions too cuz why not
         SpawnMinion();
         SpawnMinion();
@@ -185,11 +190,7 @@ public class EnemyBossScript : MonoBehaviour
         }
 
         livesLeft -= 1;
-        myRb.linearVelocity = Vector2.zero;
-        myAn.SetBool("isWalking", false);
-
-        timeSinceAttack = 0f;
-        myAn.SetTrigger("isAttack");
+        isBusy = false;
     }
 
     private void ChasePlayer()
@@ -224,20 +225,19 @@ public class EnemyBossScript : MonoBehaviour
 
         if (chosenAttack == 1 && canMelee)
         {
-            myAn.SetTrigger("isAttack");
+            myAn.SetTrigger("isCleave");
         }
         else if (chosenAttack == 2 && canMelee || canProjectile)
         {
-            myAn.SetTrigger("isAttack");
             StartCoroutine(DashAndSmash());
         }
         else if (chosenAttack == 3 && canProjectile)
         {
-            myAn.SetTrigger("isAttack");
+            myAn.SetTrigger("isFireBreath");
         }
         else if (chosenAttack == 4 && canProjectile)
         {
-            myAn.SetTrigger("isAttack");
+            SpellAttack();   
         }
         else
         {
@@ -291,7 +291,7 @@ public class EnemyBossScript : MonoBehaviour
         myAn.SetBool("isWalking", false);
 
         timeSinceAttack = 0f;
-        myAn.SetTrigger("isAttack");
+        myAn.SetTrigger("isSmash");
     }
 
     public void SmashAttack()
@@ -318,7 +318,7 @@ public class EnemyBossScript : MonoBehaviour
 
             isBusy = true;
             timeSinceAttack = 0f;
-            myAn.SetTrigger("isAttack");
+            myAn.SetTrigger("isDemonSpell");
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
 
@@ -369,11 +369,11 @@ public class EnemyBossScript : MonoBehaviour
             // Tiny stun so animation is played fully
             if (transformedYet)
             {
-                myAn.SetTrigger("Hurt");
+                myAn.SetTrigger("isDemonHurt");
             }
             else
             {
-                myAn.SetTrigger("Hurt");
+                myAn.SetTrigger("isSlimeHurt");
             }
             isBusy = true;
         }
@@ -388,5 +388,14 @@ public class EnemyBossScript : MonoBehaviour
         {
             currentHealth = maxHealth;
         }
+    }
+    // -------------- Transforms baby to big boss ------------------
+    private void BossTransform()
+    {
+        isBusy = true;
+        myAn.SetTrigger("Transform");
+        currentHealth = 300f;
+        maxHealth = 300f;
+        transformedYet = true;
     }
 }
