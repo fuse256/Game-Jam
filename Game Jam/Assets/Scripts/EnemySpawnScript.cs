@@ -5,7 +5,7 @@ public class EnemySpawnScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
-    //think enemies die delete before the death animation can play in full
+    
     
     [SerializeField] private GameObject enemy1;
     [SerializeField] private GameObject enemy2;
@@ -46,7 +46,7 @@ public class EnemySpawnScript : MonoBehaviour
 
         if (currentWave > prevWave)
         {
-            //this is the issue it's going into this code every single frame and updating spawn count etc
+            
 
             enemySpawnCount = myLog.GetEnemySpawnCount();
             bool isBossFight = myLog.GetIsBossFight();
@@ -55,8 +55,8 @@ public class EnemySpawnScript : MonoBehaviour
                 enemySpawnCount = myLog.GetNumberOfBosses();
             }
 
-            // just realised this is integer division not regular will fix later
-            float spawnInterval = spawnRate / enemySpawnCount; //make sure non zero
+            
+            float spawnInterval = spawnRate / enemySpawnCount;
             
             if (currentlySpawned < enemySpawnCount)
             {
@@ -122,8 +122,7 @@ public class EnemySpawnScript : MonoBehaviour
     {
         
         enemySpawnCount = myLog.GetEnemySpawnCount();
-        Debug.Log("e" + enemySpawnCount.ToString());
-        Debug.Log("f" + currentlySpawned.ToString());
+        
         if (currentlySpawned == 0)
         {
             return true;
