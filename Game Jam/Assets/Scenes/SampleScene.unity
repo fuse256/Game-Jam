@@ -294,7 +294,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   playerHealth: 100
   moveSpeed: 10
-  playerMaxHealth: 100
+  playerMaxHealth: 10000
   isDead: 0
   slideDurationTimer: 0
   slideCooldownTimer: 5
@@ -576,7 +576,7 @@ MonoBehaviour:
   projectile: {fileID: 1053695110}
   canFireProjectiles: 1
   attackCooldown: 0.17
-  damage: 50
+  damage: 1000
   firePositionXOffset: 0.5
   attackDuration: 0.3
 --- !u!1 &95407318
@@ -2232,10 +2232,10 @@ MonoBehaviour:
   background: {fileID: 610877100}
   slideText: {fileID: 359145799}
   slideUI: {fileID: 772619784}
-  backgroundMusic: {fileID: 8300000, guid: fa73ff4009f3a5a46abc46731856c28c, type: 3}
+  backgroundMusic: {fileID: 8300000, guid: 36de67f533b42e9409a45ca6d190c552, type: 3}
   bossFightMusic: {fileID: 8300000, guid: c8e112fb2eb9e094290e5ae656d18bf0, type: 3}
   startGameMusic: {fileID: 8300000, guid: a1f5edcb39d664c448d78d9e4359dbcd, type: 3}
-  gameOverMusic: {fileID: 0}
+  gameOverMusic: {fileID: 8300000, guid: 600d05b2d21dd9f4f818ea772a6e63e8, type: 3}
   musicManager: {fileID: 1330875851}
   keybindsScreen: {fileID: 59587754}
   selectionPanel: {fileID: 1044256957}
