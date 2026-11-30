@@ -38,10 +38,10 @@ public class EnemyBossScript : MonoBehaviour
     [SerializeField] private float spellDamage = 10f;
 
     // Attack Ranges
-    [SerializeField] private float cleaveRange = 6f;
-    [SerializeField] private float projectileRange = 9f;
-    [SerializeField] private float smashRange = 7f;
-    [SerializeField] private float fireBreathRange = 9f;
+    [SerializeField] private float cleaveRange = 8f;
+    [SerializeField] private float projectileRange = 15f;
+    [SerializeField] private float smashRange = 10f;
+    [SerializeField] private float fireBreathRange = 12f;
 
     // Where the attack hitboxes should spawn from (X direction)
     [SerializeField] private float cleaveOffset = 3f;
