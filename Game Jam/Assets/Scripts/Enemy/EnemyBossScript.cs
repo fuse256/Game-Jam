@@ -11,6 +11,7 @@ public class EnemyBossScript : MonoBehaviour
     public GameObject minion2;
     public GameObject minion3;
     public GameObject bossProjectile;
+    public GameObject weakBossProjectile;
     public GameObject minionProjectile;
     public GameObject enemies;
 
@@ -307,6 +308,9 @@ public class EnemyBossScript : MonoBehaviour
     public void SmashAttack()
     {
         AttackWithHitbox(smashRange, smashDamage, smashOffset);
+        isBusy = true;
+        SpellSpiral();
+        
     }
 
     public void FireBreathAttack()
@@ -327,6 +331,7 @@ public class EnemyBossScript : MonoBehaviour
         timeSinceAttack = 0f;
     }
 
+    // ----------------- Cool projectile attacks -------------------
     private IEnumerator SpellShotgun()
     {
         for (int shot = 0; shot < 3; shot++)
@@ -361,6 +366,27 @@ public class EnemyBossScript : MonoBehaviour
             }
 
             yield return new WaitForSeconds(0.35f);
+        }
+
+        timeSinceAttack = 0f;
+        isBusy = false;
+    }
+
+    private IEnumerator SpellSpiral()
+    {
+        for (int shot = 0; shot < 6; shot++)
+        {
+            Vector3 projectileSpawn = transform.position;
+            float angle = shot * 15;
+
+            for (int i = 0; i < 6; i++)
+            {
+                angle += 60;
+                Quaternion rotation = Quaternion.Euler(0f, 0f, angle + 60);
+                Instantiate(weakBossProjectile, projectileSpawn, rotation);
+            }
+
+            yield return new WaitForSeconds(0.25f);
         }
 
         timeSinceAttack = 0f;

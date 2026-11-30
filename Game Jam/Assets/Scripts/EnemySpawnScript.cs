@@ -15,6 +15,7 @@ public class EnemySpawnScript : MonoBehaviour
     [SerializeField] private GameObject myPlayer;
     [SerializeField] private GameObject myProjectile;
     [SerializeField] private GameObject myBossProjectile;
+    [SerializeField] private GameObject myWeakBossProjectile;
     [SerializeField] private LogicScript myLog;
 
     private float spawnRate = 10f;
@@ -100,6 +101,7 @@ public class EnemySpawnScript : MonoBehaviour
                         bossScript.minion3 = enemy3;
                         bossScript.minionProjectile = myProjectile;
                         bossScript.bossProjectile = myBossProjectile;
+                        bossScript.weakBossProjectile = myWeakBossProjectile;
                         bossScript.enemies = enemies;
                     }
                     else
