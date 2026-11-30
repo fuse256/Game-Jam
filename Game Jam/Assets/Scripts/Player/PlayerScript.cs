@@ -43,11 +43,13 @@ public class PlayerScript : MonoBehaviour
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
         timeSinceAttack += Time.deltaTime;
-        if (gameObject.transform.localScale.x < 0 && horizontal > 0)
+
+        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        if (gameObject.transform.localScale.x < 0 && mousePos.x > transform.position.x)
         {
             myAtLog.Flip(gameObject);
         }
-        else if (gameObject.transform.localScale.x > 0 && horizontal < 0)
+        else if (gameObject.transform.localScale.x > 0 && mousePos.x < transform.position.x)
         {
             myAtLog.Flip(gameObject);
         }
