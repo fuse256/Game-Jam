@@ -140,9 +140,6 @@ public class AttackLogic : MonoBehaviour
             return;
         }
 
-        
-
-
         if (timeSinceAttack >= attackCooldown)
         {
             if (isPlayer == true)
@@ -160,8 +157,8 @@ public class AttackLogic : MonoBehaviour
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
             
-            float x = transform.position.x + 0.5f;
-            Vector2 floatPos = new Vector2(x, transform.position.y);
+            float x = transform.position.x;
+            Vector2 floatPos = new Vector2(x, transform.position.y + 0.8f);
             GameObject proj = Instantiate(projectile, floatPos, rotation);
             Projectile1Script projScript = proj.GetComponent<Projectile1Script>();
             projScript.firedByPlayer = isPlayer;
