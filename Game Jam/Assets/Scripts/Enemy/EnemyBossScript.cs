@@ -191,8 +191,8 @@ public class EnemyBossScript : MonoBehaviour
 
         while (currentHealth < maxHealth)
         {
-            ChangeHealth(5f);
-            yield return null;
+            BossRecoverHeal(5f);
+            yield return new WaitForSeconds(0.05f);
         }
 
         livesLeft -= 1;
@@ -215,9 +215,9 @@ public class EnemyBossScript : MonoBehaviour
 
     private void ChooseAttack(float distanceToPlayer, bool playerIsToRight)
     {
-        int chosenAttack = Random.Range(1, 7);  // Chooses from 4 attacks, 1-4
+        int chosenAttack = Random.Range(1, 6);  // Chooses from 4 attacks, 1-4
 
-        bool canMelee = (distanceToPlayer <= cleaveRange && timeSinceMeleeAttack >= meleeCooldown);
+        bool canMelee = (distanceToPlayer <= 5 && timeSinceMeleeAttack >= meleeCooldown);
         bool canProjectile = (distanceToPlayer <= projectileRange && timeSinceProjAttack >= meleeCooldown);
 
         if (playerIsToRight)
@@ -229,8 +229,8 @@ public class EnemyBossScript : MonoBehaviour
             facingDirection = 1;
         }
 
-        // I made it 1, 5, or 6 to give it a higher priority, not the best way tho
-        if ((chosenAttack == 1 || chosenAttack == 5 || chosenAttack == 6) && canMelee)
+        // I made it 1 or 5 to give it a higher priority, not the best way tho
+        if ((chosenAttack == 1 || chosenAttack == 5) && canMelee)
         {
             myAn.SetTrigger("isCleave");
             
@@ -340,16 +340,17 @@ public class EnemyBossScript : MonoBehaviour
     private IEnumerator SpellShotgun()
     {
         myRb.linearVelocity = Vector2.zero;
-        for (int shot = 0; shot < 3; shot++)
+        for (int shot = 0; shot < 4; shot++)
         {
-            Vector3 projectileSpawn = new Vector3(transform.position.x + spellOffset * facingDirection, transform.position.y, transform.position.z);
+            Vector3 projectileSpawn = new Vector3(transform.position.x + spellOffset * -facingDirection, transform.position.y, transform.position.z);
             Vector2 direction = new Vector2(player.transform.position.x - projectileSpawn.x, player.transform.position.y - projectileSpawn.y);
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-            
-            float[] spreadAngles1 = {-15f, 0f, 15f};
-            float[] spreadAngles2 = { -7.5f, 7.5f };
-            float[] spreadAngles3 = { 0f };
+
+            float[] spreadAngles1 = { -30f, -15f, 0f, 15f, 30f };
+            float[] spreadAngles2 = {-15f, 0f, 15f};
+            float[] spreadAngles3 = { -7.5f, 7.5f };
+            float[] spreadAngles4 = { 0f };
 
             float[] spreadAngles;
             if(shot == 0)
@@ -360,9 +361,13 @@ public class EnemyBossScript : MonoBehaviour
             {
                 spreadAngles = spreadAngles2;
             }
-            else
+            else if(shot == 2)
             {
                 spreadAngles = spreadAngles3;
+            }
+            else
+            {
+                spreadAngles = spreadAngles4;
             }
 
             foreach (float offSetAngle in spreadAngles)
@@ -371,7 +376,7 @@ public class EnemyBossScript : MonoBehaviour
                 Instantiate(bossProjectile, projectileSpawn, rotation);
             }
 
-            yield return new WaitForSeconds(0.35f);
+            yield return new WaitForSeconds(0.20f);
         }
 
         timeSinceProjAttack = 0f;
@@ -381,19 +386,23 @@ public class EnemyBossScript : MonoBehaviour
 
     private IEnumerator SpellSpiral()
     {
-        for (int shot = 0; shot < 6; shot++)
+        myRb.linearVelocity = Vector2.zero;
+        float angle = 0f;
+        int numberOfProjectiles = 15;
+        int numOfSpirals = 6;
+        for (int shot = 0; shot < numberOfProjectiles; shot++)
         {
             Vector3 projectileSpawn = transform.position;
-            float angle = shot * 15;
+            angle = shot * ((720 / numOfSpirals) / numberOfProjectiles);
 
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < numOfSpirals; i++)
             {
-                angle += 60;
-                Quaternion rotation = Quaternion.Euler(0f, 0f, angle + 60);
+                angle += (360 / numOfSpirals);
+                Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
                 Instantiate(weakBossProjectile, projectileSpawn, rotation);
             }
 
-            yield return new WaitForSeconds(0.25f);
+            yield return new WaitForSeconds(0.12f);
         }
 
         timeSinceProjAttack = 0f;
@@ -432,10 +441,18 @@ public class EnemyBossScript : MonoBehaviour
     }
 
     // ------------ Public health updater func ------------
+    private void BossRecoverHeal(float amount)
+    {
+        currentHealth += amount;
+        if (currentHealth >= maxHealth)
+        {
+            currentHealth = maxHealth;
+        }
+    }
     public void ChangeHealth(float amount)
     {
         // Boss is immune while animated
-        if (isBusy && currentState != BossState.Recovering)
+        if (isBusy)
         {
             return;
         }

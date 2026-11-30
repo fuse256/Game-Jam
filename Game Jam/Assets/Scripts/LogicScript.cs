@@ -35,7 +35,7 @@ public class LogicScript : MonoBehaviour
     private PlayerScript playerScript;
     private AttackLogic attackLogic;
     private EnemySpawnScript enemySpawnScript;
-    private int waveCount = 1;
+    private int waveCount = 5;
     private int lastWaveCount;
     private int enemiesToSpawn = 5;
     private int defaultEnemies = 5;
