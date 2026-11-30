@@ -87,6 +87,8 @@ public class LogicScript : MonoBehaviour
             projectiles.SetActive(false);
             enemySpawners.SetActive(false);
             slideUI.SetActive(false);
+            waveUI.SetActive(false);
+            playerHealthUI.SetActive(false);
         }
         float currentPlayerHealth = playerScript.GetPlayerHealth();
         float currentPlayerMaxHealth = playerScript.GetPlayerMaxHealth();

@@ -3332,7 +3332,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1713124192}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &772619784
@@ -4135,8 +4136,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Ranged Attack : Right Click'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
+  m_sharedMaterial: {fileID: -6995720587758543937, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4160,8 +4161,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4752,8 +4753,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Melee : Left Click'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
+  m_sharedMaterial: {fileID: -6995720587758543937, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4777,8 +4778,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5637,6 +5638,100 @@ Canvas:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4618978995941225837, guid: 63e8726e1a6bb7f46a6ceb01538b6fd7, type: 3}
   m_PrefabInstance: {fileID: 772162023125934889}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1713124191
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 761755021}
+    m_Modifications:
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.92672
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.88395
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5476574113483674708, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: m_Name
+      value: EnemyBoss
+      objectReference: {fileID: 0}
+    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 71788454}
+    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: enemies
+      value: 
+      objectReference: {fileID: 761755020}
+    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: minion1
+      value: 
+      objectReference: {fileID: 1144115475614235592, guid: 4f17b7fc1e176f443a06d30b14f26328, type: 3}
+    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: minion2
+      value: 
+      objectReference: {fileID: 796905740520797887, guid: 7d9b89924c7ef6b489e9b74385a9dbee, type: 3}
+    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: minion3
+      value: 
+      objectReference: {fileID: 3783137190467844218, guid: 65247e6a5eecdb642b3528093387404c, type: 3}
+    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: bossProjectile
+      value: 
+      objectReference: {fileID: 545783688}
+    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: minionProjectile
+      value: 
+      objectReference: {fileID: 1053695110}
+    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+      propertyPath: weakBossProjectile
+      value: 
+      objectReference: {fileID: 296388041}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+--- !u!4 &1713124192 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
+  m_PrefabInstance: {fileID: 1713124191}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1719783457
 GameObject:
@@ -6560,8 +6655,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Slide : Space'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
+  m_sharedMaterial: {fileID: -6995720587758543937, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6585,8 +6680,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
