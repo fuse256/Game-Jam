@@ -167,6 +167,12 @@ public class EnemyBossScript : MonoBehaviour
         src.Play();
     }
 
+    private void PlayDelayedClip(AudioClip sfx, float x)
+    {
+        src.clip = sfx;
+        src.PlayDelayed(x);
+    }
+
 
     private void ChooseState(float distanceToPlayer)
     {
@@ -250,6 +256,7 @@ public class EnemyBossScript : MonoBehaviour
         // I made it 1 or 5 to give it a higher priority, not the best way tho
         if ((chosenAttack == 1 || chosenAttack == 5) && canMelee)
         {
+            PlayDelayedClip(cleaveSound, 0.35f);
             myAn.SetTrigger("isCleave");
             
         }
@@ -260,11 +267,13 @@ public class EnemyBossScript : MonoBehaviour
         }
         else if (chosenAttack == 3 && canFireBreath)
         {
+            PlayDelayedClip(cleaveSound, 0.25f);
             myAn.SetTrigger("isFireBreath");
             
         }
         else if (chosenAttack == 4 && canProjectile)
         {
+            PlayClip(spellSound);
             SpellAttack();   
         }
         else
@@ -358,6 +367,7 @@ public class EnemyBossScript : MonoBehaviour
     private IEnumerator SpellShotgun()
     {
         myRb.linearVelocity = Vector2.zero;
+        PlayClip(spellSound);
         for (int shot = 0; shot < 4; shot++)
         {
             Vector3 projectileSpawn = new Vector3(transform.position.x + spellOffset * -facingDirection, transform.position.y, transform.position.z);
@@ -455,7 +465,7 @@ public class EnemyBossScript : MonoBehaviour
     public void OnHurtAnimFinished()
     {
         isBusy = false;
-        PlayClip(hurtSound);
+        
     }
 
     public void OnDeathAnimFinished()
@@ -494,6 +504,7 @@ public class EnemyBossScript : MonoBehaviour
             }
             isBusy = true;
         }
+        PlayClip(hurtSound);
         currentHealth += amount;
 
         // Cap its health to its max
