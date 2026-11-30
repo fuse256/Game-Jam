@@ -20,6 +20,15 @@ public class EnemyBossScript : MonoBehaviour
     private Vector3 playerPos;
     private Rigidbody2D myRb;
     private Animator myAn;
+    private AudioSource src;
+
+    //Audio clips
+    [SerializeField] private AudioClip smashSound;
+    [SerializeField] private AudioClip deathSound;
+    [SerializeField] private AudioClip spellSound;
+    [SerializeField] private AudioClip fireBreathSound;
+    [SerializeField] private AudioClip cleaveSound;
+    [SerializeField] private AudioClip hurtSound;
 
     // Stats
     [SerializeField] private float moveSpeed = 5f;
@@ -67,6 +76,7 @@ public class EnemyBossScript : MonoBehaviour
     {
         myRb = gameObject.GetComponent<Rigidbody2D>();
         myAn = gameObject.GetComponent<Animator>();
+        src = gameObject.GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -151,6 +161,12 @@ public class EnemyBossScript : MonoBehaviour
         transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
     }
 
+    private void PlayClip(AudioClip sfx)
+    {
+        src.clip = sfx;
+        src.Play();
+    }
+
 
     private void ChooseState(float distanceToPlayer)
     {
@@ -176,6 +192,7 @@ public class EnemyBossScript : MonoBehaviour
     private void DeathSequence()
     {
         isBusy = true;
+        PlayClip(deathSound);
         myAn.SetTrigger("isDead");
     }
     private IEnumerator Recover()
@@ -395,7 +412,6 @@ public class EnemyBossScript : MonoBehaviour
 
             yield return new WaitForSeconds(0.25f);
         }
-
         timeSinceProjAttack = 0f;
         timeSinceMeleeAttack = 0f;
         isBusy = false;
@@ -424,10 +440,12 @@ public class EnemyBossScript : MonoBehaviour
     public void OnHurtAnimFinished()
     {
         isBusy = false;
+        PlayClip(hurtSound);
     }
 
     public void OnDeathAnimFinished()
     {
+        
         Destroy(gameObject);
     }
 

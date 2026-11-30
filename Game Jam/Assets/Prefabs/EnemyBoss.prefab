@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4226847640008997456}
   - component: {fileID: 8511812213711197744}
   - component: {fileID: 976303222338998343}
+  - component: {fileID: 3175908664939197916}
   m_Layer: 7
   m_Name: EnemyBoss
   m_TagString: Boss
@@ -162,11 +163,18 @@ MonoBehaviour:
   minion2: {fileID: 0}
   minion3: {fileID: 0}
   bossProjectile: {fileID: 0}
+  weakBossProjectile: {fileID: 0}
   minionProjectile: {fileID: 0}
   enemies: {fileID: 0}
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+  smashSound: {fileID: 8300000, guid: 8744354f902b61e42b1b0fa7b9bda975, type: 3}
+  deathSound: {fileID: 8300000, guid: 5fc25baa6036c004e9cb8ae2dff9a5b1, type: 3}
+  spellSound: {fileID: 8300000, guid: e9ad1104de9f1744c805975653b08865, type: 3}
+  fireBreathSound: {fileID: 8300000, guid: da80859aaddd4d2409e98ca6f3057b64, type: 3}
+  cleaveSound: {fileID: 8300000, guid: 93518f2e783405d4ab385657fdfed63f, type: 3}
+  hurtSound: {fileID: 8300000, guid: 81addcd2768ea8f40ba65fdc19961159, type: 3}
   moveSpeed: 5
   maxHealth: 500
   currentHealth: 1
@@ -283,3 +291,100 @@ PolygonCollider2D:
       - {x: 1.6000001, y: -3.2000003}
       - {x: 1.6666667, y: -3.0666668}
   m_UseDelaunayMesh: 1
+--- !u!82 &3175908664939197916
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5476574113483674708}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
