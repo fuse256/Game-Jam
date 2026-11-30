@@ -34,7 +34,7 @@ public class EnemyBossScript : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float currentHealth = 100f;
-    [SerializeField] private int livesLeft = 3;
+    [SerializeField] private int livesLeft = 2;
 
     // Attack Cooldowns
     [SerializeField] private float meleeCooldown = 2.5f;
@@ -521,32 +521,5 @@ public class EnemyBossScript : MonoBehaviour
         currentHealth = 300f;
         maxHealth = 300f;
         transformedYet = true;
-    }
-
-    // Draw hitboxes in the Scene view when the boss is selected
-    // Draw hitboxes in the Scene view when the boss is selected
-    private void OnDrawGizmosSelected()
-    {
-        float currentFacing = (Application.isPlaying) ? -facingDirection : 1f;
-
-        // 1. Cleave Hitbox (Red) - multiplied by 0.75f to match nerfed radius
-        Gizmos.color = Color.red;
-        Vector2 cleaveCenter = new Vector2(transform.position.x + cleaveOffset * currentFacing, transform.position.y - 2f);
-        Gizmos.DrawWireSphere(cleaveCenter, cleaveRange * 0.75f);
-
-        // 2. Smash Hitbox (Yellow) - multiplied by 0.75f
-        Gizmos.color = Color.yellow;
-        Vector2 smashCenter = new Vector2(transform.position.x + smashOffset * currentFacing, transform.position.y - 2f);
-        Gizmos.DrawWireSphere(smashCenter, smashRange * 0.75f);
-
-        // 3. Fire Breath Hitbox (Cyan) - multiplied by 0.75f
-        Gizmos.color = Color.cyan;
-        Vector2 fireCenter = new Vector2(transform.position.x + fireBreathOffset * currentFacing, transform.position.y - 2f);
-        Gizmos.DrawWireSphere(fireCenter, fireBreathRange * 0.75f);
-
-        // 4. Spell Offset Position (Green sphere)
-        Gizmos.color = Color.green;
-        Vector3 spellSpawn = new Vector3(transform.position.x + spellOffset * -facingDirection, transform.position.y, transform.position.z);
-        Gizmos.DrawWireSphere(spellSpawn, 0.5f);
     }
 }
