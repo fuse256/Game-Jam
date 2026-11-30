@@ -89,6 +89,7 @@ public class LogicScript : MonoBehaviour
             slideUI.SetActive(false);
             waveUI.SetActive(false);
             playerHealthUI.SetActive(false);
+            background.SetActive(false);
         }
         float currentPlayerHealth = playerScript.GetPlayerHealth();
         float currentPlayerMaxHealth = playerScript.GetPlayerMaxHealth();

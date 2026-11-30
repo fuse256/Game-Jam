@@ -255,7 +255,7 @@ public class EnemyBossScript : MonoBehaviour
         // I made it 1 or 5 to give it a higher priority, not the best way tho
         if ((chosenAttack == 1 || chosenAttack == 5) && canMelee)
         {
-            PlayDelayedClip(cleaveSound, 0.35f);
+            PlayDelayedClip(cleaveSound, 0.6f);
             myAn.SetTrigger("isCleave");
             
         }
@@ -340,11 +340,13 @@ public class EnemyBossScript : MonoBehaviour
         AttackWithHitbox(smashRange, smashDamage, smashOffset);
         isBusy = true;
         StartCoroutine(SpellSpiral());
+        PlayDelayedClip(smashSound, 0.25f);
         
     }
 
     public void FireBreathAttack()
     {
+        PlayClip(fireBreathSound);
         AttackWithHitbox(fireBreathRange, fireBreathDamage, fireBreathOffset);
     }
 
