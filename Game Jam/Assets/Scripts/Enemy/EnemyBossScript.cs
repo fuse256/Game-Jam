@@ -34,7 +34,7 @@ public class EnemyBossScript : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float currentHealth = 100f;
-    [SerializeField] private int livesLeft = 3;
+    [SerializeField] private int livesLeft = 2;
 
     // Attack Cooldowns
     [SerializeField] private float meleeCooldown = 2.5f;
@@ -47,10 +47,10 @@ public class EnemyBossScript : MonoBehaviour
     [SerializeField] private float spellDamage = 10f;
 
     // Attack Ranges
-    [SerializeField] private float cleaveRange = 8f;
+    [SerializeField] private float cleaveRange = 7f;
     [SerializeField] private float projectileRange = 15f;
-    [SerializeField] private float smashRange = 10f;
-    [SerializeField] private float fireBreathRange = 12f;
+    [SerializeField] private float smashRange = 8f;
+    [SerializeField] private float fireBreathRange = 10f;
 
     // Where the attack hitboxes should spawn from (X direction)
     [SerializeField] private float cleaveOffset = 3f;
@@ -241,6 +241,7 @@ public class EnemyBossScript : MonoBehaviour
         int chosenAttack = Random.Range(1, 6);  // Chooses from 4 attacks, 1-4
 
         bool canMelee = (distanceToPlayer <= 5 && timeSinceMeleeAttack >= meleeCooldown);
+        bool canFireBreath = (distanceToPlayer <= 7.5 && timeSinceMeleeAttack >= meleeCooldown);
         bool canProjectile = (distanceToPlayer <= projectileRange && timeSinceProjAttack >= meleeCooldown);
 
         if (playerIsToRight)
@@ -264,7 +265,7 @@ public class EnemyBossScript : MonoBehaviour
             StartCoroutine(DashAndSmash());
             
         }
-        else if (chosenAttack == 3 && canMelee)
+        else if (chosenAttack == 3 && canFireBreath)
         {
             PlayDelayedClip(cleaveSound, 0.25f);
             myAn.SetTrigger("isFireBreath");
@@ -417,12 +418,12 @@ public class EnemyBossScript : MonoBehaviour
     {
         myRb.linearVelocity = Vector2.zero;
         float angle = 0f;
-        int numberOfProjectiles = 15;
-        int numOfSpirals = 6;
+        float numberOfProjectiles = 10f;
+        float numOfSpirals = 6f;
         for (int shot = 0; shot < numberOfProjectiles; shot++)
         {
             Vector3 projectileSpawn = transform.position;
-            angle = shot * ((720 / numOfSpirals) / numberOfProjectiles);
+            angle = shot * ((720f / numOfSpirals) / numberOfProjectiles);
 
             for (int i = 0; i < numOfSpirals; i++)
             {
@@ -441,8 +442,9 @@ public class EnemyBossScript : MonoBehaviour
     // ------------- Reusable function for creating an attack hitbox and applying damage if player was within it ----------------
     private void AttackWithHitbox(float hitboxRadius, float damage, float offset)
     {
-        Vector2 hitboxCenter = new Vector2(transform.position.x + offset * facingDirection, transform.position.y);
-        Collider2D hitPlayer = Physics2D.OverlapCircle(hitboxCenter, hitboxRadius, playerLayer);
+        Vector2 hitboxCenter = new Vector2(transform.position.x + offset * -facingDirection, transform.position.y - 2);
+        float nerfedRadius = hitboxRadius * 0.75f;
+        Collider2D hitPlayer = Physics2D.OverlapCircle(hitboxCenter, nerfedRadius, playerLayer);
 
         if (hitPlayer != null && hitPlayer.TryGetComponent(out PlayerScript playerScript))
         {
@@ -455,6 +457,10 @@ public class EnemyBossScript : MonoBehaviour
     {
         isBusy = false;
         timeSinceMeleeAttack = 0f;
+        if (timeSinceMeleeAttack == 0f)
+        {
+            return;
+        }
         timeSinceProjAttack %= timeSinceMeleeAttack;
     }
 
