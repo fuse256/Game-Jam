@@ -8,7 +8,7 @@ public class Projectile1Script : MonoBehaviour
     [SerializeField] private float speed;
     [SerializeField] private float lifeTime;
     [SerializeField] private float damage;
-    
+    [SerializeField] private GameObject player;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,15 +19,32 @@ public class Projectile1Script : MonoBehaviour
         Destroy(gameObject, lifeTime);
     }
 
+    void Update()
+    {
+        if (player.activeSelf == false)
+        {
+            Destroy(gameObject);
+        }
+    }
+
     // Update is called once per frame
     void OnTriggerEnter2D(Collider2D other)
     { 
+        
         if (other.TryGetComponent(out Enemy1Script enemy) && firedByPlayer == true)
         {
             enemy.ChangeHealth(-damage);
             Destroy(gameObject);
             return;
         }
+
+        if (other.TryGetComponent(out EnemyBossScript enemyBoss) && firedByPlayer == true)
+        {
+            enemyBoss.ChangeHealth(-damage);
+            Destroy(gameObject);
+            return;
+        }
+
         if (other.TryGetComponent(out PlayerScript player) && firedByPlayer == false)
         {
             player.ChangeHealth(-damage);

@@ -26,6 +26,7 @@ public class LogicScript : MonoBehaviour
     [SerializeField] private AudioClip gameOverMusic;
     [SerializeField] private GameObject musicManager;
     [SerializeField] private GameObject keybindsScreen;
+    [SerializeField] private GameObject medkits;
 
 
     [SerializeField] private GameObject selectionPanel;
@@ -90,6 +91,7 @@ public class LogicScript : MonoBehaviour
             waveUI.SetActive(false);
             playerHealthUI.SetActive(false);
             background.SetActive(false);
+            medkits.SetActive(false);
         }
         float currentPlayerHealth = playerScript.GetPlayerHealth();
         float currentPlayerMaxHealth = playerScript.GetPlayerMaxHealth();

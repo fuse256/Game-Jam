@@ -1134,6 +1134,7 @@ MonoBehaviour:
   speed: 7.5
   lifeTime: 3
   damage: 5
+  player: {fileID: 71788454}
 --- !u!95 &296388046
 Animator:
   serializedVersion: 7
@@ -1568,6 +1569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   player: {fileID: 71788454}
+  medkits: {fileID: 629709723}
   medkit: {fileID: 8119687125188479571, guid: 10fdd9f0e8b7e04498fce93e7c811dde, type: 3}
   minX: -25
   maxX: 25
@@ -2238,6 +2240,7 @@ MonoBehaviour:
   gameOverMusic: {fileID: 8300000, guid: 600d05b2d21dd9f4f818ea772a6e63e8, type: 3}
   musicManager: {fileID: 1330875851}
   keybindsScreen: {fileID: 59587754}
+  medkits: {fileID: 629709723}
   selectionPanel: {fileID: 1044256957}
   cards:
   - {fileID: 1526686629}
@@ -2575,6 +2578,7 @@ MonoBehaviour:
   speed: 10
   lifeTime: 3
   damage: 10
+  player: {fileID: 71788454}
 --- !u!61 &545783693
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3101,6 +3105,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &629709723
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 629709724}
+  m_Layer: 0
+  m_Name: Medkits
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &629709724
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 629709723}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.31754, y: 0.08443, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &659032721
 GameObject:
   m_ObjectHideFlags: 0
@@ -3332,8 +3367,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1713124192}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &772619784
@@ -3942,6 +3976,7 @@ MonoBehaviour:
   speed: 10
   lifeTime: 3
   damage: 10
+  player: {fileID: 71788454}
 --- !u!1 &1081556871
 GameObject:
   m_ObjectHideFlags: 0
@@ -5638,100 +5673,6 @@ Canvas:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4618978995941225837, guid: 63e8726e1a6bb7f46a6ceb01538b6fd7, type: 3}
   m_PrefabInstance: {fileID: 772162023125934889}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1713124191
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 761755021}
-    m_Modifications:
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.92672
-      objectReference: {fileID: 0}
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -4.88395
-      objectReference: {fileID: 0}
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5476574113483674708, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: m_Name
-      value: EnemyBoss
-      objectReference: {fileID: 0}
-    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 71788454}
-    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: enemies
-      value: 
-      objectReference: {fileID: 761755020}
-    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: minion1
-      value: 
-      objectReference: {fileID: 1144115475614235592, guid: 4f17b7fc1e176f443a06d30b14f26328, type: 3}
-    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: minion2
-      value: 
-      objectReference: {fileID: 796905740520797887, guid: 7d9b89924c7ef6b489e9b74385a9dbee, type: 3}
-    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: minion3
-      value: 
-      objectReference: {fileID: 3783137190467844218, guid: 65247e6a5eecdb642b3528093387404c, type: 3}
-    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: bossProjectile
-      value: 
-      objectReference: {fileID: 545783688}
-    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: minionProjectile
-      value: 
-      objectReference: {fileID: 1053695110}
-    - target: {fileID: 8511812213711197744, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-      propertyPath: weakBossProjectile
-      value: 
-      objectReference: {fileID: 296388041}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
---- !u!4 &1713124192 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1745178856277014446, guid: 70496e21bf9e4484fad4daf10ad83c55, type: 3}
-  m_PrefabInstance: {fileID: 1713124191}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1719783457
 GameObject:
@@ -7576,3 +7517,4 @@ SceneRoots:
   - {fileID: 986400583}
   - {fileID: 399316743}
   - {fileID: 1330875853}
+  - {fileID: 629709724}
