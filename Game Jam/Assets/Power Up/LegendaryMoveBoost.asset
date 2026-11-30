@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: LegendaryMoveBoost
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
   displayName: Legendary Move Boost
-  description: Increases movement speed by 50%
+  description: Increases movement speed by 25%
   rarity: 3
   icon: {fileID: -2983090718515566234, guid: 5588d765e8218db4b96c1498a9b7f789, type: 3}
   effect: 2
-  amount: 1.5
+  amount: 1.25

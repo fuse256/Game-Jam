@@ -294,7 +294,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   playerHealth: 100
   moveSpeed: 10
-  playerMaxHealth: 10000
+  playerMaxHealth: 100
   isDead: 0
   slideDurationTimer: 0
   slideCooldownTimer: 5
@@ -576,7 +576,7 @@ MonoBehaviour:
   projectile: {fileID: 1053695110}
   canFireProjectiles: 1
   attackCooldown: 0.17
-  damage: 1000
+  damage: 50
   firePositionXOffset: 0.5
   attackDuration: 0.3
 --- !u!1 &95407318
