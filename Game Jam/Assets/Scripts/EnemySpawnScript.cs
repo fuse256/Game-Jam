@@ -117,7 +117,6 @@ public class EnemySpawnScript : MonoBehaviour
 
                 if (currentlySpawned == enemySpawnCount)
                 {
-                    
                     prevWave += 1;
                 }
             }
@@ -141,7 +140,11 @@ public class EnemySpawnScript : MonoBehaviour
     {
         
         enemySpawnCount = myLog.GetEnemySpawnCount();
-        
+        bool isBossFight = myLog.GetIsBossFight();
+        if (isBossFight)
+        {
+            enemySpawnCount = myLog.GetNumberOfBosses();
+        }
         if (currentlySpawned == 0)
         {
             return true;

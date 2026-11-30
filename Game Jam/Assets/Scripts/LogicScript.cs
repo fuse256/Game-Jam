@@ -22,6 +22,8 @@ public class LogicScript : MonoBehaviour
     [SerializeField] private GameObject slideUI;
     [SerializeField] private AudioClip backgroundMusic;
     [SerializeField] private AudioClip bossFightMusic;
+    [SerializeField] private AudioClip startGameMusic;
+    [SerializeField] private AudioClip gameOverMusic;
     [SerializeField] private GameObject musicManager;
     [SerializeField] private GameObject keybindsScreen;
 
@@ -52,6 +54,19 @@ public class LogicScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!(startGame.activeSelf) && soundSource.clip == startGameMusic && !(keybindsScreen.activeSelf))
+        {
+            soundSource.clip = backgroundMusic;
+            soundSource.Play();
+        }
+
+        if ((endGame.activeSelf) && soundSource.clip == backgroundMusic) 
+        {
+            soundSource.clip = gameOverMusic;
+            soundSource.Play();
+        }
+
+        
         if (waveCount % 5 == 0 && soundSource.clip != bossFightMusic)
         {
             soundSource.clip = bossFightMusic;
@@ -81,6 +96,10 @@ public class LogicScript : MonoBehaviour
             waveCount += 1;
             enemySpawnScript.ResetSpawnCounter();
             UpdateEnemySpawnCount();
+            if ((waveCount - 1) % 5 == 0)
+            {
+                UpdateDefaultEnemies();
+            }
             justMadeNewWave = true;
             waveText.text = "Wave: " + waveCount.ToString();
             gameOverWaveText.text = "You made it to wave " + waveCount.ToString();
@@ -177,10 +196,14 @@ public bool GetIsBossFight()
     {
         if (waveCount % 5 == 0)
         {
-            defaultEnemies += 5;
             return true;
         }
         return false;
+    }
+
+public void UpdateDefaultEnemies()
+    {
+        defaultEnemies += 5;
     }
 
 public int GetNumberOfBosses()
