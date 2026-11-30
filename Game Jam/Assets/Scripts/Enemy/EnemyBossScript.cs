@@ -153,7 +153,6 @@ public class EnemyBossScript : MonoBehaviour
         if (currentHealth <= 0 && livesLeft <= 0)
         {
             currentState = BossState.Dead;
-            DeathSequence();
         }
         else if (currentHealth / maxHealth < 0.25 && livesLeft > 0)
         {
@@ -212,10 +211,10 @@ public class EnemyBossScript : MonoBehaviour
 
     private void ChooseAttack(float distanceToPlayer, bool playerIsToRight)
     {
-        float chosenAttack = Random.Range(1, 5);  // Chooses from 4 attacks, 1-4
+        int chosenAttack = Random.Range(1, 7);  // Chooses from 4 attacks, 1-4
 
         bool canMelee = (distanceToPlayer <= cleaveRange && timeSinceAttack >= meleeCooldown);
-        bool canProjectile = (distanceToPlayer <= projectileRange && timeSinceAttack >= projectileCooldown);
+        bool canProjectile = (distanceToPlayer <= projectileRange && timeSinceAttack >= meleeCooldown);
 
         if (playerIsToRight)
         {
@@ -226,11 +225,12 @@ public class EnemyBossScript : MonoBehaviour
             facingDirection = 1;
         }
 
-        if (chosenAttack == 1 && canMelee)
+        // I made it 1, 5, or 6 to give it a higher priority, not the best way tho
+        if ((chosenAttack == 1 || chosenAttack == 5 || chosenAttack == 6) && canMelee)
         {
             myAn.SetTrigger("isCleave");
         }
-        else if (chosenAttack == 2 && canMelee || canProjectile)
+        else if (chosenAttack == 2 && (canMelee || canProjectile))
         {
             StartCoroutine(DashAndSmash());
         }
@@ -249,6 +249,7 @@ public class EnemyBossScript : MonoBehaviour
         }
 
         // If there was an attack, toggle isBusy
+        myRb.linearVelocity = Vector2.zero;
         isBusy = true;
     }
 
@@ -317,7 +318,7 @@ public class EnemyBossScript : MonoBehaviour
             return;
         }
 
-        if (timeSinceAttack >= projectileCooldown)
+        if (timeSinceAttack >= meleeCooldown)
         {
             Vector3 projectileSpawn = new Vector3(transform.position.x + spellOffset * facingDirection, transform.position.y, transform.position.z);
             Vector2 direction = new Vector2(player.transform.position.x - projectileSpawn.x, player.transform.position.y - projectileSpawn.y);
@@ -338,7 +339,7 @@ public class EnemyBossScript : MonoBehaviour
         Vector2 hitboxCenter = new Vector2(transform.position.x + offset * facingDirection, transform.position.y);
         Collider2D hitPlayer = Physics2D.OverlapCircle(hitboxCenter, hitboxRadius, playerLayer);
 
-        if (hitPlayer.TryGetComponent(out PlayerScript playerScript))
+        if (hitPlayer != null && hitPlayer.TryGetComponent(out PlayerScript playerScript))
         {
             playerScript.ChangeHealth(-damage);
         }
