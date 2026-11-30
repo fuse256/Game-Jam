@@ -67,6 +67,7 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     pptrCurveMapping:
+    - {fileID: -3681625165621894285, guid: db8913a46e0111a44bd6e8bb3a157cfb, type: 3}
     - {fileID: -7892799100012211572, guid: db8913a46e0111a44bd6e8bb3a157cfb, type: 3}
     - {fileID: 7902192805294145579, guid: db8913a46e0111a44bd6e8bb3a157cfb, type: 3}
     - {fileID: -955459339369545396, guid: db8913a46e0111a44bd6e8bb3a157cfb, type: 3}
