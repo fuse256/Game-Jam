@@ -293,8 +293,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   playerHealth: 100
-  moveSpeed: 10
-  playerMaxHealth: 10000
+  moveSpeed: 5
+  playerMaxHealth: 100
   isDead: 0
   slideDurationTimer: 0
   slideCooldownTimer: 5
