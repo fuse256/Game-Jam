@@ -35,6 +35,7 @@ public class LogicScript : MonoBehaviour
     private PlayerScript playerScript;
     private AttackLogic attackLogic;
     private EnemySpawnScript enemySpawnScript;
+    private HealthBarScript healthBarScript;
     private int waveCount = 1;
     private int lastWaveCount;
     private int enemiesToSpawn = 5;
@@ -48,8 +49,10 @@ public class LogicScript : MonoBehaviour
         playerScript = player.GetComponent<PlayerScript>();
         attackLogic = player.GetComponent<AttackLogic>();
         enemySpawnScript = enemySpawners.GetComponent<EnemySpawnScript>();
+        healthBarScript = playerHealthUI.GetComponentInChildren<HealthBarScript>(true);
         soundSource = musicManager.GetComponent<AudioSource>();
         lastWaveCount = waveCount;
+        healthBarScript.SetMaxHealth(playerScript.playerMaxHealth);
     }
 
     // Update is called once per frame
@@ -139,6 +142,9 @@ public class LogicScript : MonoBehaviour
             lastWaveCount = waveCount;
             ShowSelection();
         }
+
+
+        healthBarScript.SetHealth(playerScript.playerHealth);
 
     }
 
