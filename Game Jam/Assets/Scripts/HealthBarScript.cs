@@ -29,4 +29,9 @@ public class HealthBarScript : MonoBehaviour
         slider.value = health;
 
     }
+
+    public void MaxHealth(float health)
+    {
+        slider.maxValue = health;
+    }
 }

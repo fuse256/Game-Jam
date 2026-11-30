@@ -150,6 +150,7 @@ public class LogicScript : MonoBehaviour
 
 
         healthBarScript.SetHealth(playerScript.playerHealth);
+        healthBarScript.MaxHealth(playerScript.playerMaxHealth);
 
     }
 
