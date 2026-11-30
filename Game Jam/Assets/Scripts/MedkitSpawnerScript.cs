@@ -8,6 +8,8 @@ public class MedkitSpawnerScript : MonoBehaviour
     private float spawnRate = 15f;
     private float timer = 0f;
     [SerializeField] private GameObject player;
+    [SerializeField] private GameObject medkits;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -44,7 +46,7 @@ public class MedkitSpawnerScript : MonoBehaviour
         );
 
         GameObject spawnedMedkit =
-            Instantiate(medkit, position, Quaternion.identity);
+            Instantiate(medkit, position, Quaternion.identity, medkits.transform);
 
         MedkitScript medkitScript = spawnedMedkit.GetComponent<MedkitScript>();
         medkitScript.SetPlayer(player);

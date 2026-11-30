@@ -292,9 +292,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ae64ba5d2c8cef4e8c67614131a79f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
-  playerHealth: 100
-  moveSpeed: 10
-  playerMaxHealth: 100
+  playerHealth: 200
+  moveSpeed: 8
+  playerMaxHealth: 200
   isDead: 0
   slideDurationTimer: 0
   slideCooldownTimer: 5
@@ -575,8 +575,8 @@ MonoBehaviour:
   attackRange: 4
   projectile: {fileID: 1053695110}
   canFireProjectiles: 1
-  attackCooldown: 0.17
-  damage: 1000
+  attackCooldown: 0.75
+  damage: 50
   firePositionXOffset: 0.5
   attackDuration: 0.3
 --- !u!1 &95407318
@@ -1134,6 +1134,7 @@ MonoBehaviour:
   speed: 7.5
   lifeTime: 3
   damage: 5
+  player: {fileID: 71788454}
 --- !u!95 &296388046
 Animator:
   serializedVersion: 7
@@ -1568,6 +1569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   player: {fileID: 71788454}
+  medkits: {fileID: 629709723}
   medkit: {fileID: 8119687125188479571, guid: 10fdd9f0e8b7e04498fce93e7c811dde, type: 3}
   minX: -25
   maxX: 25
@@ -2238,6 +2240,7 @@ MonoBehaviour:
   gameOverMusic: {fileID: 8300000, guid: 600d05b2d21dd9f4f818ea772a6e63e8, type: 3}
   musicManager: {fileID: 1330875851}
   keybindsScreen: {fileID: 59587754}
+  medkits: {fileID: 629709723}
   selectionPanel: {fileID: 1044256957}
   cards:
   - {fileID: 1526686629}
@@ -2575,6 +2578,7 @@ MonoBehaviour:
   speed: 10
   lifeTime: 3
   damage: 10
+  player: {fileID: 71788454}
 --- !u!61 &545783693
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3096,6 +3100,37 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &629709723
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 629709724}
+  m_Layer: 0
+  m_Name: Medkits
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &629709724
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 629709723}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.31754, y: 0.08443, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3941,6 +3976,7 @@ MonoBehaviour:
   speed: 10
   lifeTime: 3
   damage: 10
+  player: {fileID: 71788454}
 --- !u!1 &1081556871
 GameObject:
   m_ObjectHideFlags: 0
@@ -4069,7 +4105,7 @@ Transform:
   m_GameObject: {fileID: 1083319072}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.67679, y: 0.47212, z: 0}
+  m_LocalPosition: {x: 2.67679, y: -16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4135,8 +4171,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Ranged Attack : Right Click'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
+  m_sharedMaterial: {fileID: -6995720587758543937, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4160,8 +4196,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4369,7 +4405,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1207361978
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4384,10 +4420,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 37316368}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 12, y: 119.3568}
-  m_SizeDelta: {x: 257.3945, y: 93.2866}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: -23, y: -60}
+  m_SizeDelta: {x: 257.3945, y: 93.28659}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1207361979
 MonoBehaviour:
@@ -4409,10 +4445,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Title Here
+  m_text: Out of this world and...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
+  m_sharedMaterial: {fileID: -6995720587758543937, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4436,8 +4472,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 34.1
+  m_fontSizeBase: 34.1
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4475,7 +4511,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -45.65747, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -4959,8 +4995,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Melee : Left Click'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
+  m_sharedMaterial: {fileID: -6995720587758543937, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4984,8 +5020,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5269,7 +5305,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -68.5305}
+  m_AnchoredPosition: {x: 0, y: -76}
   m_SizeDelta: {x: 231.2521, y: 69.3718}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1407440242
@@ -5401,7 +5437,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -158}
+  m_AnchoredPosition: {x: 0, y: -165}
   m_SizeDelta: {x: 231.2521, y: 69.3718}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1455846373
@@ -6092,7 +6128,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 26.824, y: -3}
+  m_AnchoredPosition: {x: 26.824, y: -33}
   m_SizeDelta: {x: 1194.2488, y: 753.9971}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1749753268
@@ -6917,8 +6953,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Slide : Space'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
+  m_sharedMaterial: {fileID: -6995720587758543937, guid: 16047b17378ae2b4ebe171dc439a7922, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6942,8 +6978,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7839,3 +7875,4 @@ SceneRoots:
   - {fileID: 986400583}
   - {fileID: 399316743}
   - {fileID: 1330875853}
+  - {fileID: 629709724}

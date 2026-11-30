@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4cc15b18992a444fb74c3df226f7ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  moveSpeed: 4
+  moveSpeed: 4.75
   health: 100
   spriteFacesRight: 1
 --- !u!114 &3607169153055394343
@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackLogic
   opponent: {fileID: 0}
-  attackRange: 1.8
+  attackRange: 1.5
   projectile: {fileID: 0}
   canFireProjectiles: 0
   attackCooldown: 1.5
