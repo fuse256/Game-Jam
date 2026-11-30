@@ -229,14 +229,17 @@ public class EnemyBossScript : MonoBehaviour
         if ((chosenAttack == 1 || chosenAttack == 5 || chosenAttack == 6) && canMelee)
         {
             myAn.SetTrigger("isCleave");
+            
         }
         else if (chosenAttack == 2 && (canMelee || canProjectile))
         {
             StartCoroutine(DashAndSmash());
+            
         }
         else if (chosenAttack == 3 && canProjectile)
         {
             myAn.SetTrigger("isFireBreath");
+            
         }
         else if (chosenAttack == 4 && canProjectile)
         {
@@ -318,19 +321,50 @@ public class EnemyBossScript : MonoBehaviour
             return;
         }
 
-        if (timeSinceAttack >= meleeCooldown)
+        isBusy = true;
+        myAn.SetTrigger("isDemonSpell");
+        StartCoroutine(SpellShotgun());
+        timeSinceAttack = 0f;
+    }
+
+    private IEnumerator SpellShotgun()
+    {
+        for (int shot = 0; shot < 3; shot++)
         {
             Vector3 projectileSpawn = new Vector3(transform.position.x + spellOffset * facingDirection, transform.position.y, transform.position.z);
             Vector2 direction = new Vector2(player.transform.position.x - projectileSpawn.x, player.transform.position.y - projectileSpawn.y);
-
-            isBusy = true;
-            timeSinceAttack = 0f;
-            myAn.SetTrigger("isDemonSpell");
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
 
-            Instantiate(bossProjectile, projectileSpawn, rotation);
+            
+            float[] spreadAngles1 = {-15f, 0f, 15f};
+            float[] spreadAngles2 = { -7.5f, 7.5f };
+            float[] spreadAngles3 = { 0f };
+
+            float[] spreadAngles;
+            if(shot == 0)
+            {
+                spreadAngles = spreadAngles1;
+            }
+            else if(shot == 1)
+            {
+                spreadAngles = spreadAngles2;
+            }
+            else
+            {
+                spreadAngles = spreadAngles3;
+            }
+
+            foreach (float offSetAngle in spreadAngles)
+            {
+                Quaternion rotation = Quaternion.Euler(0f, 0f, angle + offSetAngle);
+                Instantiate(bossProjectile, projectileSpawn, rotation);
+            }
+
+            yield return new WaitForSeconds(0.35f);
         }
+
+        timeSinceAttack = 0f;
+        isBusy = false;
     }
 
     // ------------- Reusable function for creating an attack hitbox and applying damage if player was within it ----------------
