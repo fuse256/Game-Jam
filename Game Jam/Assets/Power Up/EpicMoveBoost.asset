@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: EpicMoveBoost
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
   displayName: Epic Move Boost
-  description: Increases movement speed by 25%
+  description: Increases movement speed by 15%
   rarity: 2
   icon: {fileID: -2983090718515566234, guid: 5588d765e8218db4b96c1498a9b7f789, type: 3}
   effect: 2
-  amount: 1.25
+  amount: 1.15
