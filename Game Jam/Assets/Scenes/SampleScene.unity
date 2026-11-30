@@ -576,7 +576,7 @@ MonoBehaviour:
   projectile: {fileID: 1053695110}
   canFireProjectiles: 1
   attackCooldown: 0.75
-  damage: 35
+  damage: 50
   firePositionXOffset: 0.5
   attackDuration: 0.3
 --- !u!1 &95407318
