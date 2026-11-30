@@ -14,10 +14,10 @@ public class PlayerScript : MonoBehaviour
     private float attackRange;
     private AudioSource source;
     private float regenTimer = 0f;
-    private float regenCooldown = 10f;
+    private float regenCooldown = 5f;
    
     public float playerHealth = 100f;
-    public float moveSpeed = 10f;
+    public float moveSpeed = 5f;
     public float playerMaxHealth = 100f;
     [SerializeField] private bool isDead = false;
     [SerializeField] private float slideDurationTimer = 0f;
@@ -94,7 +94,7 @@ public class PlayerScript : MonoBehaviour
         regenTimer += Time.deltaTime;
         if (regenTimer >= regenCooldown)
         {
-            playerHealth += 5;
+            playerHealth += 2.5f;
             regenTimer = 0f;
             if (playerHealth > playerMaxHealth)
             {
@@ -106,7 +106,7 @@ public class PlayerScript : MonoBehaviour
     void Slide()
     {
         isSliding = true;
-        moveSpeed = 30f;
+        moveSpeed *= 3;
         source.clip = slideSound;
         source.Play();
         myAn.SetTrigger("isSlide");
@@ -115,7 +115,7 @@ public class PlayerScript : MonoBehaviour
     void UndoSlide()
     {
         isSliding = false;
-        moveSpeed = 10f;
+        moveSpeed /= 3;
     }
 
 
