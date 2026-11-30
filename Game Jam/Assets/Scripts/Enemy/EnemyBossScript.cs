@@ -29,7 +29,7 @@ public class EnemyBossScript : MonoBehaviour
 
     // Attack Cooldowns
     [SerializeField] private float meleeCooldown = 2.5f;
-    [SerializeField] private float projectileCooldown = 7.5f;
+    [SerializeField] private float projectileCooldown = 5f;
 
     // Attack Damages
     [SerializeField] private float cleaveDamage = 20f;
@@ -53,7 +53,8 @@ public class EnemyBossScript : MonoBehaviour
     // Extra
     
     [SerializeField] private bool transformedYet = false;
-    private float timeSinceAttack = 0f;
+    private float timeSinceMeleeAttack = 0f;
+    private float timeSinceProjAttack = 0f;
 
     // Using a state machine for boss (or at least im trying to)
     public enum BossState {Chasing, Attacking, Recovering, Dead};
@@ -76,7 +77,8 @@ public class EnemyBossScript : MonoBehaviour
 
         // 0.1 is a buffer value, sometimes the enemy flipped direction for no reason (likely went beyond the player's x)
         bool playerIsToRight = playerPos.x > (transform.position.x + 0.1);
-        timeSinceAttack += Time.deltaTime;
+        timeSinceProjAttack += Time.deltaTime;
+        timeSinceMeleeAttack += Time.deltaTime;
 
         // Don't start doing another action, until the current one is completed.
         if (isBusy)
@@ -96,15 +98,16 @@ public class EnemyBossScript : MonoBehaviour
 
             if (currentHealth <= 0)
             {
+                myRb.linearVelocity = Vector2.zero;
                 BossTransform();
             }
-            else if (timeSinceAttack >= 7f)
+            else if (timeSinceMeleeAttack >= 7f)
             {
                 // Its "attack" will be to spawn 3 random enemies
                 SpawnMinion();
                 SpawnMinion();
                 SpawnMinion();
-                timeSinceAttack = 0f;
+                timeSinceMeleeAttack = 0f;
             }
 
             if (myRb.linearVelocity.sqrMagnitude < 0.01f)
@@ -160,7 +163,7 @@ public class EnemyBossScript : MonoBehaviour
             currentState = BossState.Recovering;
             StartCoroutine(Recover());
         }
-        else if (distanceToPlayer <= cleaveRange || (distanceToPlayer < projectileRange && projectileCooldown <= timeSinceAttack))
+        else if (distanceToPlayer <= cleaveRange || (distanceToPlayer < projectileRange && projectileCooldown <= timeSinceProjAttack))
         {
             currentState = BossState.Attacking;
         }
@@ -214,8 +217,8 @@ public class EnemyBossScript : MonoBehaviour
     {
         int chosenAttack = Random.Range(1, 7);  // Chooses from 4 attacks, 1-4
 
-        bool canMelee = (distanceToPlayer <= cleaveRange && timeSinceAttack >= meleeCooldown);
-        bool canProjectile = (distanceToPlayer <= projectileRange && timeSinceAttack >= meleeCooldown);
+        bool canMelee = (distanceToPlayer <= cleaveRange && timeSinceMeleeAttack >= meleeCooldown);
+        bool canProjectile = (distanceToPlayer <= projectileRange && timeSinceProjAttack >= meleeCooldown);
 
         if (playerIsToRight)
         {
@@ -237,7 +240,7 @@ public class EnemyBossScript : MonoBehaviour
             StartCoroutine(DashAndSmash());
             
         }
-        else if (chosenAttack == 3 && canProjectile)
+        else if (chosenAttack == 3 && canMelee)
         {
             myAn.SetTrigger("isFireBreath");
             
@@ -301,7 +304,8 @@ public class EnemyBossScript : MonoBehaviour
         myRb.linearVelocity = Vector2.zero;
         myAn.SetBool("isWalking", false);
 
-        timeSinceAttack = 0f;
+        timeSinceMeleeAttack = 0f;
+        timeSinceProjAttack = timeSinceProjAttack % timeSinceMeleeAttack;
         myAn.SetTrigger("isSmash");
     }
 
@@ -309,7 +313,7 @@ public class EnemyBossScript : MonoBehaviour
     {
         AttackWithHitbox(smashRange, smashDamage, smashOffset);
         isBusy = true;
-        SpellSpiral();
+        StartCoroutine(SpellSpiral());
         
     }
 
@@ -328,12 +332,14 @@ public class EnemyBossScript : MonoBehaviour
         isBusy = true;
         myAn.SetTrigger("isDemonSpell");
         StartCoroutine(SpellShotgun());
-        timeSinceAttack = 0f;
+        timeSinceMeleeAttack = 0f;
+        timeSinceProjAttack = 0f;
     }
 
     // ----------------- Cool projectile attacks -------------------
     private IEnumerator SpellShotgun()
     {
+        myRb.linearVelocity = Vector2.zero;
         for (int shot = 0; shot < 3; shot++)
         {
             Vector3 projectileSpawn = new Vector3(transform.position.x + spellOffset * facingDirection, transform.position.y, transform.position.z);
@@ -368,7 +374,8 @@ public class EnemyBossScript : MonoBehaviour
             yield return new WaitForSeconds(0.35f);
         }
 
-        timeSinceAttack = 0f;
+        timeSinceProjAttack = 0f;
+        timeSinceMeleeAttack = 0f;
         isBusy = false;
     }
 
@@ -389,7 +396,8 @@ public class EnemyBossScript : MonoBehaviour
             yield return new WaitForSeconds(0.25f);
         }
 
-        timeSinceAttack = 0f;
+        timeSinceProjAttack = 0f;
+        timeSinceMeleeAttack = 0f;
         isBusy = false;
     }
 
@@ -409,7 +417,8 @@ public class EnemyBossScript : MonoBehaviour
     public void OnAttackAnimFinished()
     {
         isBusy = false;
-        timeSinceAttack = 0f;
+        timeSinceMeleeAttack = 0f;
+        timeSinceProjAttack %= timeSinceMeleeAttack;
     }
 
     public void OnHurtAnimFinished()
