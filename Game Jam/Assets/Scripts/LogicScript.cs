@@ -32,11 +32,11 @@ public class LogicScript : MonoBehaviour
     [SerializeField] private PowerUpCard[] cards;
     [SerializeField] private List<PowerUp> availablePowerUps;
 
-    private float timer = 0f;
     private PlayerScript playerScript;
     private AttackLogic attackLogic;
     private EnemySpawnScript enemySpawnScript;
     private int waveCount = 1;
+    private int lastWaveCount;
     private int enemiesToSpawn = 5;
     private int defaultEnemies = 5;
     private bool justMadeNewWave = true;
@@ -49,6 +49,7 @@ public class LogicScript : MonoBehaviour
         attackLogic = player.GetComponent<AttackLogic>();
         enemySpawnScript = enemySpawners.GetComponent<EnemySpawnScript>();
         soundSource = musicManager.GetComponent<AudioSource>();
+        lastWaveCount = waveCount;
     }
 
     // Update is called once per frame
@@ -132,11 +133,11 @@ public class LogicScript : MonoBehaviour
             slideUI.SetActive(false);
         }
 
-        timer += Time.deltaTime;
-        if (timer >= 10)
+
+        if (waveCount == lastWaveCount + 1)
         {
+            lastWaveCount = waveCount;
             ShowSelection();
-            timer = 0f;
         }
 
     }
